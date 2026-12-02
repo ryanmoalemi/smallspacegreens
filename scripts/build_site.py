@@ -58,7 +58,16 @@ GUIDES = [
         "h1": "Gardening gifts for plant lovers in small spaces",
         "dek": "Match a countertop garden, a bag of microgreen seed, or a small windowsill kit to the person and the space.",
         "og": "guides",
-        "updated_label": "November 10, 2026",
+        "updated_label": "December 2, 2026",
+    },
+    {
+        "slug": "quiet-countertop-herb-garden",
+        "title": "Quiet Countertop Herb Gardens for Small Apartments",
+        "description": "Pump sound, glare, and counter width decide which indoor herb garden fits a studio. Compare LetPot, AeroGarden, and Click & Grow by size, tank, and noise.",
+        "h1": "Quiet countertop herb gardens for small apartments",
+        "dek": "Measure the spot, decide how much pump trickle and light you can live with, then pick the size.",
+        "og": "guides",
+        "updated_label": "December 2, 2026",
     },
     {
         "slug": "microgreen-seeds-for-beginners",
@@ -127,12 +136,12 @@ GUIDES = [
     },
     {
         "slug": "balcony-salad-garden",
-        "title": "Grow Salad on a 3-Hour Sun Balcony: Pots and Layouts",
-        "description": "Leafy greens and herbs can work with about 3 hours of direct sun. See pot sizes, container mix, and two balcony layouts matched to the light you measured.",
-        "h1": "Grow Salad on a 3-Hour Sun Balcony",
-        "dek": "Leafy greens and herbs work with about 3 hours of direct sun.",
+        "title": "Balcony Salad Garden: Sun Budgets, Pots, and Layouts",
+        "description": "Choose a balcony salad layout from the sun you measured: lettuce and herbs at about 3 hours, or add radishes at about 4. Pot depth, mix, and load are here.",
+        "h1": "Plan a balcony salad garden by the sun you measured",
+        "dek": "Choose the 3 hour lettuce layout or the 4 hour upgrade with radishes, then check pots, mix, and balcony load.",
         "og": "balcony",
-        "updated_label": "November 13, 2026",
+        "updated_label": "December 2, 2026",
     },
     {
         "slug": "3-hour-balcony-salad",
@@ -141,7 +150,7 @@ GUIDES = [
         "h1": "Grow a 3 hour salad on your balcony",
         "dek": "Leafy greens such as lettuce, and herbs, can work with about 3 hours of direct sun; radishes want about 4 hours, so do not add them to a 3-hour plan.",
         "og": "3-hour-balcony",
-        "updated_label": "November 14, 2026",
+        "updated_label": "December 2, 2026",
     },
 ]
 
@@ -210,6 +219,7 @@ LIST_PHOTOS = json.loads((SRC / "list-photos.json").read_text())
 GUIDE_PHOTOS = {
     "microgreens-in-a-small-apartment": "fenugreek",
     "gifts-for-indoor-gardeners": "lettuce",
+    "quiet-countertop-herb-garden": "basil-seedlings",
     "microgreen-seeds-for-beginners": "scale",
     "microgreens-kit-vs-diy-cost": "sunflower",
     "microgreens-seed-density-per-tray": "seeds",
@@ -226,6 +236,7 @@ GUIDE_PHOTOS = {
 RELATED_PHOTO_CHOICES = {
     "microgreens-in-a-small-apartment": ["fenugreek", "harvest", "kit-tray"],
     "gifts-for-indoor-gardeners": ["lettuce", "basil"],
+    "quiet-countertop-herb-garden": ["basil-seedlings", "basil", "peas", "light", "harvest"],
     "microgreen-seeds-for-beginners": ["scale", "radish-micro", "seeds"],
     "microgreens-kit-vs-diy-cost": ["sunflower", "kit-tray", "sunflower-micro"],
     "microgreens-seed-density-per-tray": ["seeds", "radish-micro", "amaranth-micro"],
@@ -1132,7 +1143,7 @@ def base_graph() -> list[dict]:
 def related_html(slug: str) -> str:
     links = {
         "microgreens-in-a-small-apartment": ["windowsill-microgreens", "microgreens-seed-density-per-tray", "bottom-watering-trays", "microgreens-kit-vs-diy-cost"],
-        "gifts-for-indoor-gardeners": ["microgreens-in-a-small-apartment", "microgreens-kit-vs-diy-cost", "microgreens-seed-density-per-tray", "bottom-watering-trays"],
+        "gifts-for-indoor-gardeners": ["quiet-countertop-herb-garden", "microgreens-in-a-small-apartment", "microgreens-kit-vs-diy-cost", "bottom-watering-trays"],
         "microgreen-seeds-for-beginners": ["microgreens-in-a-small-apartment", "microgreens-seed-density-per-tray", "windowsill-microgreens", "bottom-watering-trays"],
         "microgreens-kit-vs-diy-cost": ["microgreens-in-a-small-apartment", "microgreens-seed-density-per-tray", "pea-vs-radish-microgreens"],
         "microgreens-seed-density-per-tray": ["pea-vs-radish-microgreens", "microgreens-in-a-small-apartment", "microgreens-kit-vs-diy-cost"],
@@ -1140,7 +1151,8 @@ def related_html(slug: str) -> str:
         "windowsill-microgreens": ["microgreens-in-a-small-apartment", "bottom-watering-trays", "apartment-seed-starting"],
         "apartment-seed-starting": ["bottom-watering-trays", "balcony-salad-garden", "windowsill-microgreens"],
         "bottom-watering-trays": ["microgreens-in-a-small-apartment", "apartment-seed-starting", "windowsill-microgreens"],
-        "balcony-salad-garden": ["apartment-seed-starting", "windowsill-microgreens", "microgreens-in-a-small-apartment"],
+        "balcony-salad-garden": ["3-hour-balcony-salad", "apartment-seed-starting", "windowsill-microgreens"],
+        "quiet-countertop-herb-garden": ["gifts-for-indoor-gardeners", "microgreens-in-a-small-apartment", "windowsill-microgreens"],
         "3-hour-balcony-salad": ["balcony-salad-garden", "apartment-seed-starting", "windowsill-microgreens"],
         "calculator": ["microgreens-seed-density-per-tray", "microgreens-in-a-small-apartment", "pea-vs-radish-microgreens", "microgreens-kit-vs-diy-cost"],
         "first-tray-checklist": ["microgreens-in-a-small-apartment", "windowsill-microgreens", "bottom-watering-trays"],
@@ -2087,8 +2099,6 @@ def article_page(guide: dict, body: str) -> str:
     # Inter and Newsreader latin files do not include U+2011, so keep "3-Hour"
     # together with nowrap instead of a no-break hyphen.
     h1_html = esc(guide["h1"])
-    if guide["slug"] == "balcony-salad-garden":
-        h1_html = h1_html.replace("3-Hour", '<span style="white-space:nowrap">3-Hour</span>', 1)
     main = (
         crumbs_html(crumbs)
         + header_open
@@ -2789,8 +2799,12 @@ Small Space Greens (https://smallspacegreens.com/) publishes short how-to guides
 - If stems lean or stay pale, add a lamp about 6 to 12 inches above the leaves for about 16 hours (Maryland) or 18 hours on and 6 off (Utah State), on a timer, and watch for heat. A basic clip-on or shop-style lamp can work for this.
   https://smallspacegreens.com/guides/windowsill-microgreens/
 
-- Leafy greens such as lettuce, and herbs, can work with about 3 hours of direct sun; radishes want about 4 hours, so do not add them to a 3-hour plan.
+- Leafy greens such as lettuce, and herbs, can work with about 3 hours of direct sun; radishes want about 4 hours, so do not add them to a 3-hour plan. The balcony salad garden page compares that plan with a 4 hour upgrade.
   https://smallspacegreens.com/guides/3-hour-balcony-salad/
+  https://smallspacegreens.com/guides/balcony-salad-garden/
+
+- Pump sound, glare, and counter width decide which indoor herb garden fits a small apartment. Compare LetPot, AeroGarden, and Click and Grow by size, tank, and noise. Specs come from maker pages and named owner reports, not from a trial run for this site.
+  https://smallspacegreens.com/guides/quiet-countertop-herb-garden/
 
 - A kit is not automatically better or cheaper; start with one named crop, and radish is the lighter first sowing in the Utah State table, with no presoak.
   https://smallspacegreens.com/guides/microgreens-kit-vs-diy-cost/
@@ -2959,6 +2973,7 @@ def render_static_pages() -> dict[str, str]:
     visuals = {
         "microgreens-in-a-small-apartment": ("/assets/photos/sunflower-small-tray.jpg", "First tray"),
         "gifts-for-indoor-gardeners": ("/assets/photos/lettuce-in-pot.jpg", "Gift ideas"),
+        "quiet-countertop-herb-garden": ("/assets/photos/grow-lights-erik-mclean.jpg", "Countertop herbs"),
         "windowsill-microgreens": ("/assets/photos/basil-window-personal-creations.jpg", "Light and space"),
         "microgreens-seed-density-per-tray": ("/assets/photos/trays-broccoli-radish.jpg", "Seed planning"),
         "microgreen-seeds-for-beginners": ("/assets/photos/radish-seeds-hugowolf.jpg", "Microgreen seeds"),
@@ -2979,6 +2994,17 @@ def render_static_pages() -> dict[str, str]:
             "license": "CC BY-SA 4.0",
             "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
             "note": "Cropped.",
+        },
+        "quiet-countertop-herb-garden": {
+            "alt": "LED grow-light bars illuminate ornamental potted plants on a windowsill.",
+            "width": 960,
+            "height": 640,
+            "author": "Erik Mclean",
+            "author_url": "https://www.pexels.com/@introspectivedsgn/",
+            "source_url": "https://www.pexels.com/photo/potted-plants-with-led-lights-12698666/",
+            "license": "Pexels License",
+            "license_url": "https://www.pexels.com/license/",
+            "note": "Resized.",
         },
         "microgreens-in-a-small-apartment": {
             "alt": "Sunflower microgreens growing in a small clear tray on a white background.",
@@ -3120,7 +3146,7 @@ def render_static_pages() -> dict[str, str]:
 </section>
 <section class="guide-library-group" aria-labelledby="guides-spaces">
 <h2 id="guides-spaces">Try another growing space</h2>
-{cards(["windowsill-microgreens","apartment-seed-starting","balcony-salad-garden"])}
+{cards(["quiet-countertop-herb-garden","windowsill-microgreens","apartment-seed-starting","balcony-salad-garden"])}
 </section>
 <section class="guide-library-group guide-library-secondary" aria-labelledby="guides-gifts">
 <h2 id="guides-gifts">Gifts</h2>

@@ -605,7 +605,7 @@ Shop and fact cards use square webp crops in `assets/products/supply-*-{300,600}
 - Registry key: `broccoli-sprouts`.
 - Local photograph: `assets/photos/broccoli-sprouts-bowl-thorsten-mueller.jpg` (450 × 450).
 - Thumbnail: `assets/photos/thumbs/broccoli-sprouts-bowl-thorsten-mueller.jpg` (320 × 320).
-- Credit: [Thorsten Müller](https://commons.wikimedia.org/wiki/User:Thorsten_M%C3%BCller).
+- Credit: [Thorsten Müller](https://commons.wikimedia.org/wiki/File:Brokkolisprossen-schale-knolle.jpg). The Commons user page `User:Thorsten_Müller` returns 404. The file page is the working attribution URL. The upload account is [User:Tmul-leng](https://commons.wikimedia.org/wiki/User:Tmul-leng).
 - Original source: [Brokkolisprossen on Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Brokkolisprossen-schale-knolle.jpg).
 - License: [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), checked on the source page on 2026-11-11.
 - Processing: Original 3008 × 2000 photograph cropped to a square and resized to 450 × 450 and a 320 × 320 thumbnail. Broccoli line of the calculator chart.
