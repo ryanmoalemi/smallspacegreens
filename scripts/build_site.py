@@ -1182,7 +1182,12 @@ def git_times(path: Path) -> tuple[str, str]:
     dates = [line.strip() for line in result.stdout.splitlines() if line.strip()]
     if not dates:
         raise SystemExit(f"No git history for {path}")
-    published, modified = dates[-1], dates[0]
+
+    def utc_z(stamp: str) -> str:
+        # Git prints UTC as +00:00. Existing pages use Z for that same instant.
+        return stamp[:-6] + "Z" if stamp.endswith("+00:00") else stamp
+
+    published, modified = utc_z(dates[-1]), utc_z(dates[0])
     if datetime.fromisoformat(published) > datetime.fromisoformat(modified):
         published, modified = modified, published
     return published, modified
