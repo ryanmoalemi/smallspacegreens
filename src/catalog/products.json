@@ -48,11 +48,11 @@
       "id": "tray-1020-solid",
       "name": "1020 trays, no holes",
       "brand": "Bootstrap Farmer",
-      "variant": "no holes",
-      "size": null,
+      "variant": "10 pack, no holes, 2.5 in deep",
+      "size": "10 pack",
       "kind": "amazon",
-      "asin": "B07DT72V6H",
-      "url": "https://www.amazon.com/dp/B07DT72V6H?tag=smallspaceg04-20",
+      "asin": "B0776FT93J",
+      "url": "https://www.amazon.com/dp/B0776FT93J?tag=smallspaceg04-20",
       "merchant": "Amazon",
       "affiliate_tag": "smallspaceg04-20",
       "fits": {
@@ -60,19 +60,19 @@
         "role": "catch-solid"
       },
       "default_note": "The matching solid tray.",
-      "names_checked": "2026-11-10",
-      "image_audited": "2026-11-12",
+      "names_checked": "2026-12-02",
+      "image_audited": "2026-12-02",
       "image": {
         "treatment": "amazon",
         "slug": "plain-tray-1020-solid",
         "alt": "1020 trays, no holes",
         "author": "Amazon",
-        "source_url": "https://www.amazon.com/dp/B07DT72V6H?tag=smallspaceg04-20",
+        "source_url": "https://www.amazon.com/dp/B0776FT93J?tag=smallspaceg04-20",
         "license": "Amazon product listing photograph",
-        "license_url": "https://www.amazon.com/dp/B07DT72V6H?tag=smallspaceg04-20",
-        "note": "Main product photograph from the Amazon listing for this ASIN, checked 12 November 2026. Hotlinked from Amazon's image CDN. Not rehosted.",
+        "license_url": "https://www.amazon.com/dp/B0776FT93J?tag=smallspaceg04-20",
+        "note": "Main product photograph from the Amazon listing for this ASIN, checked 2 December 2026. White 1020 trays with no holes, 10 pack, 2.5 in deep. Hotlinked from Amazon's image CDN. Not rehosted.",
         "credit_id": "credit-amazon-listing",
-        "image_embed": "https://m.media-amazon.com/images/I/41zkc5LTwBL._AC_SL1500_.jpg"
+        "image_embed": "https://m.media-amazon.com/images/I/310sHnksy1L._AC_SL1500_.jpg"
       },
       "previous_image_issue": "Shown with an unrelated or different-item photograph on the live site."
     },
@@ -1822,6 +1822,66 @@
         "note": "Main product photograph from the Amazon listing for this ASIN, checked 13 November 2026. Hotlinked from Amazon's image CDN. Not rehosted.",
         "credit_id": "credit-amazon-listing",
         "image_embed": "https://m.media-amazon.com/images/I/61VGQubTNDL._AC_SL1500_.jpg"
+      }
+    },
+    "click-grow-smart-garden-3": {
+      "id": "click-grow-smart-garden-3",
+      "name": "Click and Grow Smart Garden 3",
+      "brand": "Click and Grow",
+      "variant": "Smart Garden 3, white",
+      "size": "3 pods",
+      "kind": "amazon",
+      "asin": "B01MRVMKQH",
+      "url": "https://www.amazon.com/dp/B01MRVMKQH?tag=smallspaceg04-20",
+      "merchant": "Amazon",
+      "affiliate_tag": "smallspaceg04-20",
+      "fits": {
+        "role": "hydroponic-garden"
+      },
+      "default_note": "Wick-fed, so there is no pump.",
+      "names_checked": "2026-12-02",
+      "image_audited": "2026-12-02",
+      "image": {
+        "treatment": "amazon",
+        "slug": "plain-click-grow-3",
+        "alt": "Click and Grow Smart Garden 3",
+        "author": "Amazon",
+        "source_url": "https://www.amazon.com/dp/B01MRVMKQH?tag=smallspaceg04-20",
+        "license": "Amazon product listing photograph",
+        "license_url": "https://www.amazon.com/dp/B01MRVMKQH?tag=smallspaceg04-20",
+        "note": "Main product photograph from the Amazon listing for this ASIN, checked 2 December 2026. Hotlinked from Amazon's image CDN. Not rehosted.",
+        "credit_id": "credit-amazon-listing",
+        "image_embed": "https://m.media-amazon.com/images/I/616cT5XtswL._AC_SL1500_.jpg"
+      }
+    },
+    "aerogarden-harvest": {
+      "id": "aerogarden-harvest",
+      "name": "AeroGarden Harvest, 6 pods",
+      "brand": "AeroGarden",
+      "variant": "Harvest, black",
+      "size": "6 pods",
+      "kind": "amazon",
+      "asin": "B07CKK8Z78",
+      "url": "https://www.amazon.com/dp/B07CKK8Z78?tag=smallspaceg04-20",
+      "merchant": "Amazon",
+      "affiliate_tag": "smallspaceg04-20",
+      "fits": {
+        "role": "hydroponic-garden"
+      },
+      "default_note": "Seed pods in the box, plus water and food reminders.",
+      "names_checked": "2026-12-02",
+      "image_audited": "2026-12-02",
+      "image": {
+        "treatment": "amazon",
+        "slug": "plain-aerogarden-harvest",
+        "alt": "AeroGarden Harvest, 6 pods",
+        "author": "Amazon",
+        "source_url": "https://www.amazon.com/dp/B07CKK8Z78?tag=smallspaceg04-20",
+        "license": "Amazon product listing photograph",
+        "license_url": "https://www.amazon.com/dp/B07CKK8Z78?tag=smallspaceg04-20",
+        "note": "Main product photograph from the Amazon listing for this ASIN, checked 2 December 2026. Hotlinked from Amazon's image CDN. Not rehosted.",
+        "credit_id": "credit-amazon-listing",
+        "image_embed": "https://m.media-amazon.com/images/I/81DPs6WZXjL._AC_SL1500_.jpg"
       }
     }
   }

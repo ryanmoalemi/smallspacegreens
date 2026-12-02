@@ -1,0 +1,150 @@
+{
+  "images": {
+    "click-grow-3": {
+      "slug": "plain-click-grow-3",
+      "title": "Click and Grow Smart Garden 3",
+      "alt": "Click and Grow Smart Garden 3",
+      "treatment": "amazon",
+      "credit_id": "credit-amazon-listing",
+      "author": "Amazon",
+      "image_embed": "https://m.media-amazon.com/images/I/616cT5XtswL._AC_SL1500_.jpg",
+      "note": "Amazon listing photograph for this ASIN. Not rehosted."
+    },
+    "letpot-mini": {
+      "slug": "letpot-mini",
+      "title": "LetPot LPH-Mini indoor garden",
+      "alt": "LetPot LPH-Mini indoor garden",
+      "credit_id": "supply-letpot-mini",
+      "author": "LetPot",
+      "official": "letpot",
+      "note": "Official product photo from LetPot."
+    },
+    "letpot-air": {
+      "slug": "letpot-air",
+      "title": "LetPot LPH-Air indoor garden",
+      "alt": "LetPot LPH-Air indoor garden",
+      "credit_id": "supply-letpot-air",
+      "author": "LetPot",
+      "official": "letpot",
+      "note": "Official product photo from LetPot."
+    },
+    "aerogarden-harvest": {
+      "slug": "plain-aerogarden-harvest",
+      "title": "AeroGarden Harvest indoor garden",
+      "alt": "AeroGarden Harvest, 6 pods",
+      "treatment": "amazon",
+      "credit_id": "credit-amazon-listing",
+      "author": "Amazon",
+      "image_embed": "https://m.media-amazon.com/images/I/81DPs6WZXjL._AC_SL1500_.jpg",
+      "note": "Amazon listing photograph for this ASIN. Not rehosted."
+    },
+    "letpot-se": {
+      "slug": "letpot-se",
+      "title": "LetPot LPH-SE indoor garden",
+      "alt": "LetPot LPH-SE indoor garden",
+      "credit_id": "supply-letpot-se",
+      "author": "LetPot",
+      "official": "letpot",
+      "note": "Official product photo from LetPot."
+    },
+    "letpot-lite": {
+      "slug": "letpot-lite",
+      "title": "LetPot LPH-Lite indoor garden",
+      "alt": "LetPot LPH-Lite indoor garden",
+      "credit_id": "supply-letpot-lite",
+      "author": "LetPot",
+      "official": "letpot",
+      "note": "Official product photo from LetPot."
+    },
+    "letpot-max": {
+      "slug": "letpot-max",
+      "title": "LetPot LPH-Max indoor garden",
+      "alt": "LetPot LPH-Max indoor garden",
+      "credit_id": "supply-letpot-max",
+      "author": "LetPot",
+      "official": "letpot",
+      "note": "Official product photo from LetPot."
+    }
+  },
+  "cards": {
+    "click-grow-3": {
+      "kind": "amazon",
+      "asin": "B01MRVMKQH",
+      "brand": "Click and Grow",
+      "short": "Smart Garden 3",
+      "why": "Wicks feed the pods, so there is no pump to hear.",
+      "cta": "View on Amazon",
+      "image": "click-grow-3"
+    },
+    "letpot-mini": {
+      "kind": "letpot",
+      "href_key": "mini",
+      "brand": "LetPot",
+      "short": "LPH-Mini, 5 pods",
+      "why": "An 8.7 by 5.3 in base for a desk or a narrow strip.",
+      "cta": "See at LetPot",
+      "image": "letpot-mini"
+    },
+    "letpot-air": {
+      "kind": "letpot",
+      "href_key": "air",
+      "brand": "LetPot",
+      "short": "LPH-Air, 10 pods",
+      "why": "Only 5 in wide, with Silent Mode and a Low light setting.",
+      "cta": "See at LetPot",
+      "image": "letpot-air"
+    },
+    "aerogarden-harvest": {
+      "kind": "amazon",
+      "asin": "B07CKK8Z78",
+      "brand": "AeroGarden",
+      "short": "Harvest, 6 pods",
+      "why": "Seed pods in the box, plus reminders to add water and food.",
+      "cta": "View on Amazon",
+      "image": "aerogarden-harvest"
+    },
+    "letpot-se": {
+      "kind": "letpot",
+      "href_key": "se",
+      "brand": "LetPot",
+      "short": "LPH-SE, 12 pods",
+      "why": "Steel body, a 5.5 L tank, and a light that reaches 19 in.",
+      "cta": "See at LetPot",
+      "image": "letpot-se"
+    },
+    "letpot-lite": {
+      "kind": "letpot",
+      "href_key": "lite",
+      "brand": "LetPot",
+      "short": "LPH-Lite, 12 pods",
+      "why": "Same 12 pods, 24 W light, and 5.5 L tank, in plastic.",
+      "cta": "See at LetPot",
+      "image": "letpot-lite"
+    },
+    "letpot-max": {
+      "kind": "letpot",
+      "href_key": "max",
+      "brand": "LetPot",
+      "short": "LPH-Max, 21 pods",
+      "why": "Refills its own water and doses nutrients from a 7.5 L tank.",
+      "cta": "See at LetPot",
+      "image": "letpot-max"
+    }
+  },
+  "sections": [
+    {
+      "id": "pick-by-place",
+      "title": "Pick by where it lives",
+      "lead": "Match the width, the pump, and the light to the room. Prices stay on the store page.",
+      "cards": [
+        "click-grow-3",
+        "letpot-mini",
+        "letpot-air",
+        "aerogarden-harvest",
+        "letpot-se",
+        "letpot-lite",
+        "letpot-max"
+      ]
+    }
+  ]
+}

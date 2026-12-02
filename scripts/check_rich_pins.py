@@ -21,6 +21,8 @@ PAGES = [
     ("guides/apartment-seed-starting/index.html", "article"),
     ("guides/bottom-watering-trays/index.html", "article"),
     ("guides/balcony-salad-garden/index.html", "article"),
+    ("guides/quiet-countertop-herb-garden/index.html", "article"),
+    ("guides/3-hour-balcony-salad/index.html", "article"),
     ("guides/first-tray-checklist/index.html", "article"),
     ("tools/microgreens-seed-calculator/index.html", "website"),
 ]
