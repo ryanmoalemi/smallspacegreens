@@ -1636,12 +1636,26 @@ def layout(page: dict, main: str, graph: list[dict]) -> str:
             '<meta name="p:domain_verify" content="d5bc7d789b70d72abe4b445f09611c3c"/>\n'
         )
     ld = {"@context": "https://schema.org", "@graph": graph}
-    gtag = """<script async src="https://www.googletagmanager.com/gtag/js?id=G-8YDK0NYXM5"></script>
-<script>
-window.dataLayer = window.dataLayer || [];
-function gtag(){dataLayer.push(arguments);}
-gtag('js', new Date());
-if (['smallspacegreens.com','www.smallspacegreens.com'].includes(location.hostname) && !new URLSearchParams(location.search).has('qa')) gtag('config', 'G-8YDK0NYXM5');
+    gtag = """<script>
+(function () {
+  var host = String(location.hostname || '').toLowerCase();
+  var blocked = location.protocol === 'file:' || !host || host === 'localhost' || host === '127.0.0.1' || host === '[::1]';
+  var allowed = host === 'smallspacegreens.com' || host === 'www.smallspacegreens.com';
+  var qa = false;
+  try { qa = new URLSearchParams(location.search).has('qa'); } catch (e) {}
+  var automated = false;
+  try { automated = !!(navigator.webdriver) || /HeadlessChrome/i.test(navigator.userAgent || ''); } catch (e) {}
+  if (blocked || !allowed || qa || automated) return;
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  window.gtag = gtag;
+  var s = document.createElement('script');
+  s.async = true;
+  s.src = 'https://www.googletagmanager.com/gtag/js?id=G-8YDK0NYXM5';
+  document.head.appendChild(s);
+  gtag('js', new Date());
+  gtag('config', 'G-8YDK0NYXM5');
+})();
 </script>
 """
     scripts = page.get("scripts", "")
