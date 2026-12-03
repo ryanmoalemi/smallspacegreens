@@ -58,7 +58,7 @@ GUIDES = [
         "h1": "Gardening gifts for plant lovers in small spaces",
         "dek": "Match a countertop garden, a bag of microgreen seed, or a small windowsill kit to the person and the space.",
         "og": "guides",
-        "updated_label": "December 2, 2026",
+        "updated_label": "December 3, 2026",
     },
     {
         "slug": "quiet-countertop-herb-garden",
@@ -1990,9 +1990,9 @@ def disclosure() -> str:
     )
 
 
-HERO_FIRST_SLUGS = {"3-hour-balcony-salad", "balcony-salad-garden", "microgreens-in-a-small-apartment", "apartment-seed-starting", "windowsill-microgreens"}
+HERO_FIRST_SLUGS = {"3-hour-balcony-salad", "balcony-salad-garden", "microgreens-in-a-small-apartment", "apartment-seed-starting", "windowsill-microgreens", "gifts-for-indoor-gardeners"}
 # Full 720x1280 pin photo in the header, not the cropped 180/240 banner used on other hero-first pages.
-PIN_FULL_HERO_SLUGS = {"apartment-seed-starting", "windowsill-microgreens"}
+PIN_FULL_HERO_SLUGS = {"apartment-seed-starting", "windowsill-microgreens", "gifts-for-indoor-gardeners"}
 
 PIN_FULL_HERO_CSS = """<style>
 /* Pin-full hero pages only: show the full pin photo, not the cropped 180/240 banner.
