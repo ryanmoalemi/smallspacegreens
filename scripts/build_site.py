@@ -1218,6 +1218,10 @@ def page_share_image(html: str) -> tuple[str, int, int]:
         if path.is_file() and path.suffix.lower() in {".jpg", ".jpeg", ".png", ".webp"}:
             chosen = rel
             break
+    if chosen and "-hero-" in Path(chosen).name:
+        og_rel = str(Path(chosen).with_name(Path(chosen).name.replace("-hero-", "-og-", 1)))
+        if (ROOT / og_rel).is_file():
+            chosen = og_rel
     if chosen is None:
         chosen = default_rel
     path = ROOT / chosen
