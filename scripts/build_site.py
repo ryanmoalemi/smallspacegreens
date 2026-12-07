@@ -2007,9 +2007,9 @@ HERO_BIG_DEK = {
 }
 
 
-def hero_photo(name: str, alt: str, credit_id: str, author: str, eager: bool = True) -> str:
-    """Hero figure with a 800/1400 wide WebP pair. Files live at assets/photos/hero-<name>-<width>.webp."""
-    base = f"/assets/photos/hero-{name}"
+def hero_photo(name: str, alt: str, credit_id: str, author: str, eager: bool = True, prefix: str = "hero") -> str:
+    """Hero figure with a 800/1400 wide WebP pair. Files live at assets/photos/<prefix>-<name>-<width>.webp."""
+    base = f"/assets/photos/{prefix}-{name}"
     load = 'loading="eager" fetchpriority="high"' if eager else 'loading="lazy"'
     return (
         '<figure class="photo hero-photo">'
@@ -2029,6 +2029,15 @@ HERO_PHOTOS = {
 }
 
 
+# Real photos that replace the AI-generated pin heroes (2026-12-07). Files: assets/photos/hero-real-<name>-<width>.webp
+REAL_HERO_PHOTOS = {
+    "microgreens-in-a-small-apartment": hero_photo("apartment", "Rows of leafy green microgreens growing in black trays on metal shelves indoors.", "hero-real-apartment", "Lufa Farms", prefix="hero-real"),
+    "windowsill-microgreens": hero_photo("windowsill", "Young basil seedlings sprouting in a round pot on a windowsill, with the window frame and glass behind them.", "basil-by-window", "Jon Eben Field", prefix="hero-real"),
+    "apartment-seed-starting": hero_photo("seedstart", "Young tomato seedlings with serrated leaves growing in the cells of black plastic seedling trays.", "hero-real-seedstart", "Forest and Kim Starr", prefix="hero-real"),
+    "3-hour-balcony-salad": hero_photo("balcony", "A long narrow balcony lined with terracotta pots of leafy greens and other plants, with a wooden railing and trees beyond.", "hero-real-balcony", "Andre Carrotflower", prefix="hero-real"),
+}
+
+
 def split_first_figure(body: str) -> tuple[str, str]:
     """Lift the first content photo, even when a short answer box comes before it."""
     stop = body.find("<h2")
@@ -2039,7 +2048,7 @@ def split_first_figure(body: str) -> tuple[str, str]:
     figure = match.group(0).strip().replace('loading="lazy"', 'loading="eager" fetchpriority="high"')
     return figure, body[:match.start()] + body[match.end():]
 # Full 720x1280 pin photo in the header, not the cropped 180/240 banner used on other hero-first pages.
-PIN_FULL_HERO_SLUGS = {"apartment-seed-starting", "windowsill-microgreens", "gifts-for-indoor-gardeners"}
+PIN_FULL_HERO_SLUGS = {"gifts-for-indoor-gardeners"}
 
 PIN_FULL_HERO_CSS = """<style>
 /* Pin-full hero pages only: show the full pin photo, not the cropped 180/240 banner.
@@ -2153,7 +2162,9 @@ def article_page(guide: dict, body: str) -> str:
         }
     )
     slug = guide["slug"]
-    if slug in HERO_PHOTOS:
+    if slug in REAL_HERO_PHOTOS:
+        hero = REAL_HERO_PHOTOS[slug]
+    elif slug in HERO_PHOTOS:
         hero = HERO_PHOTOS[slug]
     elif slug in HERO_BIG_SLUGS:
         hero, body = split_first_figure(body)
