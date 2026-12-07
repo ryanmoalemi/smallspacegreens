@@ -12,6 +12,13 @@
  const query=new URLSearchParams(location.search);
  if(answers.grow){phase=engine.route(answers).step;revealed=phase==='result';}
  function track(name,params={}){if(['smallspacegreens.com','www.smallspacegreens.com'].includes(location.hostname)&&!new URLSearchParams(location.search).has('qa')&&typeof window.gtag==='function')window.gtag('event',name,{variant:'B',...params});}
+ let lastScreen;
+ function trackScreen(screen) {
+  if (screen === lastScreen) return;
+  lastScreen = screen;
+  track('finder_screen_view', {finder_screen: screen});
+ }
+
  function photo(src,alt='',cls=''){return `<img src="${e(src)}" alt="${e(alt)}" class="${e(cls)}" width="800" height="600" decoding="async">`;}
  function label(value,list){return (list.find(x=>x[0]===value)||[])[1]||'';}
  function chooseOptions(field){
@@ -72,6 +79,7 @@
   track('finder_reveal_start',{...answers,duration_ms:duration*4});
   const finaleGraphic=`<svg class="reveal-prize" viewBox="0 0 96 80" aria-hidden="true"><path class="prize-rays" d="M12 26l9 5M75 20l8-7M48 7v10M84 43h-10M18 59l-8 4" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/><path d="M29 43h40l-6 29H35z" fill="#dc8c63"/><path d="M25 42h48v8H25z" fill="#f0b389"/><path d="M49 44V25" fill="none" stroke="#24563a" stroke-width="4"/><path class="prize-leaf" d="M49 34C29 35 27 19 28 16c16 0 23 8 21 18M49 28C48 9 65 8 70 9c-1 16-10 23-21 19" fill="#62983c"/><path d="M78 54l3 6 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1z" fill="#f4ce58"/></svg>`;
   host.innerHTML=`<section class="garden-reveal" aria-labelledby="reveal-title" style="--step-duration:${duration}ms"><div class="reveal-art" aria-hidden="true"><span class="reveal-sun">☀</span><span class="reveal-sprout">🌱</span><span class="reveal-spark">✦</span></div><p class="reveal-eyebrow">YOUR GARDEN PLAN · THE FINAL STEP</p><h1 id="reveal-title" tabindex="-1">Your little garden is taking shape.</h1><p class="reveal-status" role="status" aria-live="polite">1 of 4 · A little grower wisdom</p><ol class="reveal-checks">${evidence.map((r,i)=>`<li class="reveal-stage" data-stage="${i}"><span class="reveal-step-icon icon-${i}">${revealIcon(i)}<b>${i+1}</b></span><div class="reveal-stage-copy"><small>${e(r.label)}</small><span>${e(r.question)}</span><div class="reveal-progress" aria-hidden="true"><span></span></div></div></li>`).join('')}<li class="reveal-stage reveal-finale" data-stage="3"><span class="reveal-step-icon icon-finale" aria-hidden="true">✦<b>4</b></span><div class="reveal-stage-copy"><small>MADE FOR YOUR LITTLE SPACE</small><strong>${e(final)}</strong><div class="reveal-progress" aria-hidden="true"><span></span></div></div>${finaleGraphic}</li></ol><p class="review-date">Based on saved grower discussions and our product shortlist.</p></section>`;
+  trackScreen('reveal');
   host.querySelector('h1').focus({preventScroll:true});host.querySelector('.garden-reveal').scrollIntoView({block:'start',behavior:'instant'});
   const stages=Array.from(host.querySelectorAll('[data-stage]'));
   const status=host.querySelector('.reveal-status');
@@ -94,6 +102,7 @@
   if(revealed&&r.step!=='result')revealed=false;
   document.body.dataset.screen=mobile.matches?phase:'desktop';
   host.innerHTML=mobile.matches?(phase==='entry'?entry():phase==='result'&&r.step==='result'?`<div class="mobile-results-wrap"><button class="b-back" data-back>‹ Back</button>${resultPanel()}</div>`:question()):`${hero()}<div class="b-panels b-sequential">${revealed&&r.step==='result'?`<div class="b-desktop-result"><button class="b-back" data-back>‹ Back</button>${resultPanel()}</div>`:desktopForm()}</div>`;
+  trackScreen(phase);
   host.querySelectorAll('img').forEach(img=>img.addEventListener('error',()=>{const p=document.createElement('span');p.className='b-image-fallback';p.textContent='Photo unavailable';img.replaceWith(p);},{once:true}));
   if(focus){const target=host.querySelector(mobile.matches?'.b-mobile-question h1,.b-result-intro h3':'.b-desktop-question h2,.b-result-intro h3');if(target){target.focus({preventScroll:true});if(mobile.matches)window.scrollTo({top:0,behavior:'instant'});}}
   if(revealed&&r.step==='result'){shopping.update(host,r,answers);if(focus)host.querySelector('.b-results.ready')?.scrollIntoView({block:'start',behavior:'instant'});const key=JSON.stringify(answers);if(key!==lastResult){lastResult=key;track('finder_result_view',{...answers,product:r.product});}}
@@ -105,7 +114,7 @@
   if(el.dataset.amazon){track('finder_amazon_click',{asin:el.dataset.amazon,...answers});return;}
   if(el.hasAttribute('data-start')){start();return;}
   if(el.hasAttribute('data-alternative')){const alt=base.alternative(answers,engine.route(answers));if(alt){answers=alt.answers;phase=engine.route(answers).step;revealed=phase==='result';track('finder_alternative_selected',answers);sync();render(true);}return;}
-  if(el.dataset.field){if(!started){started=true;track('finder_start');}answers=engine.choose(answers,el.dataset.field,el.dataset.value);phase=el.dataset.field==='grow'?(answers.grow==='microgreens'?'micro':'space'):el.dataset.field==='micro'?'space':engine.route(answers).step;revealed=phase==='result';track('finder_answer',{field:el.dataset.field,value:el.dataset.value});sync();if(phase==='result'){reveal();return;}render(true);if(!mobile.matches)host.querySelector('.b-sequential')?.scrollIntoView({behavior:'instant',block:'start'});return;}
+  if(el.dataset.field){if(!started){started=true;track('finder_start');}answers=engine.choose(answers,el.dataset.field,el.dataset.value);phase=el.dataset.field==='grow'?(answers.grow==='microgreens'?'micro':'space'):el.dataset.field==='micro'?'space':engine.route(answers).step;revealed=phase==='result';track('finder_answer',{finder_screen:lastScreen,field:el.dataset.field,value:el.dataset.value});sync();if(phase==='result'){reveal();return;}render(true);if(!mobile.matches)host.querySelector('.b-sequential')?.scrollIntoView({behavior:'instant',block:'start'});return;}
   if(el.hasAttribute('data-reset')){answers={};revealed=false;lastResult='';completedEvents.clear();started=false;phase='grow';sync();render();window.scrollTo({top:0,behavior:'instant'});return;}
   if(el.dataset.edit){phase=el.dataset.edit;revealed=false;sync();render(true);if(!mobile.matches)host.querySelector('.b-form')?.scrollIntoView({behavior:'smooth',block:'start'});return;}
   if(el.hasAttribute('data-back')){if(phase==='grow'){answers={};started=false;lastResult='';completedEvents.clear();}revealed=false;const steps=engine.questionSteps(answers),index=steps.indexOf(phase);phase=phase==='result'?steps[steps.length-1]:index>0?steps[index-1]:'entry';sync();render(true);return;}
@@ -116,5 +125,5 @@
  mobile.addEventListener('change',()=>{if(phase==='entry'&&answers.grow)phase=engine.route(answers).step;render();});
  // Restore a question only when it is consistent with the saved answer prefix.
  const savedStep=query.get('step');if(answers.grow&&engine.questionSteps(answers).includes(savedStep)&&(savedStep!=='setup'||base.route({...answers,setup:undefined}).step==='setup')){phase=savedStep;revealed=false;}
- sync(false);render();track('finder_variant_entry');
+ sync(false);track('finder_variant_entry');render();
 })();

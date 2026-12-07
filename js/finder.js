@@ -27,6 +27,13 @@
  let answers = core.normalize(Object.assign(JSON.parse(host.dataset.initialAnswers||'{}'),Object.fromEntries(new URLSearchParams(location.search))));
  let view = core.route(answers).step, started=false, lastResult='';
  function track(event, params={}) { if (['smallspacegreens.com','www.smallspacegreens.com'].includes(location.hostname)&&!new URLSearchParams(location.search).has('qa')&&typeof window.gtag === 'function') window.gtag('event',event,{variant:'A',...params}); }
+ let lastScreen;
+ function trackScreen(screen) {
+  if (screen === lastScreen) return;
+  lastScreen = screen;
+  track('finder_screen_view', {finder_screen: screen});
+ }
+
  function label(id,list=crops) { return (list.find(x=>x[0]===id)||[])[1] || ''; }
  function photo(src,alt='',cls='') { return `<img class="${e(cls)}" ${src.startsWith('/assets/finder/')?`srcset="${e(src.replace('.webp','-360.webp'))} 360w, ${e(src)} 720w" sizes="(max-width:699px) 173px, 264px"`:''} src="${e(src)}" width="800" height="600" alt="${e(alt)}" decoding="async">`; }
  function garden() {
@@ -101,6 +108,7 @@
   track('finder_reveal_start',{...answers,duration_ms:duration*4});
   const finaleGraphic=`<svg class="reveal-prize" viewBox="0 0 96 80" aria-hidden="true"><path class="prize-rays" d="M12 26l9 5M75 20l8-7M48 7v10M84 43h-10M18 59l-8 4" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/><path d="M29 43h40l-6 29H35z" fill="#dc8c63"/><path d="M25 42h48v8H25z" fill="#f0b389"/><path d="M49 44V25" fill="none" stroke="#24563a" stroke-width="4"/><path class="prize-leaf" d="M49 34C29 35 27 19 28 16c16 0 23 8 21 18M49 28C48 9 65 8 70 9c-1 16-10 23-21 19" fill="#62983c"/><path d="M78 54l3 6 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1z" fill="#f4ce58"/></svg>`;
   host.innerHTML=`<section class="garden-reveal" aria-labelledby="reveal-title" style="--step-duration:${duration}ms"><div class="reveal-art" aria-hidden="true"><span class="reveal-sun">☀</span><span class="reveal-sprout">🌱</span><span class="reveal-spark">✦</span></div><p class="reveal-eyebrow">YOUR GARDEN PLAN · THE FINAL STEP</p><h1 id="reveal-title" tabindex="-1">Your little garden is taking shape.</h1><p class="reveal-status" role="status" aria-live="polite">1 of 4 · A little grower wisdom</p><ol class="reveal-checks">${evidence.map((r,i)=>`<li class="reveal-stage" data-stage="${i}"><span class="reveal-step-icon icon-${i}">${revealIcon(i)}<b>${i+1}</b></span><div class="reveal-stage-copy"><small>${e(r.label)}</small><span>${e(r.question)}</span><div class="reveal-progress" aria-hidden="true"><span></span></div></div></li>`).join('')}<li class="reveal-stage reveal-finale" data-stage="3"><span class="reveal-step-icon icon-finale" aria-hidden="true">✦<b>4</b></span><div class="reveal-stage-copy"><small>MADE FOR YOUR LITTLE SPACE</small><strong>${e(final)}</strong><div class="reveal-progress" aria-hidden="true"><span></span></div></div>${finaleGraphic}</li></ol><p class="review-date">Based on saved grower discussions and our product shortlist.</p></section>`;
+  trackScreen('reveal');
   host.querySelector('h1').focus({preventScroll:true});host.querySelector('.garden-reveal').scrollIntoView({block:'start',behavior:'instant'});
   const stages=Array.from(host.querySelectorAll('[data-stage]'));
   const status=host.querySelector('.reveal-status');
@@ -131,6 +139,7 @@
    const switchKit=false;
    host.innerHTML=`${rail()}<h1 tabindex="-1">${micro?'How much seed would you like?':'Starter kit or build your own?'}</h1><div class="finder-split"><aside class="finder-summary">${chips()}</aside><div><div class="finder-options finder-setup">${!core.choices('setup',answers).includes('kit')?'':switchKit?`<button class="finder-choice" data-adjust="basil">${photo(kitPhoto)}<span class="choice-label">Switch to a basil kit</span><span class="choice-helper">Basil shown. The recommended garden includes basil pods and a light.</span></button>`:option(['kit',micro?'Starter kit':'All-in-one kit',kitPhoto,micro?'Seed and coir for two starter plantings. Add a light in a dim spot.':answers.grow==='basil'?'Light and three basil pods included':'Check crop-matched kit options'],'setup',false,answers.setup==='kit')}${option(['basics',micro?'Kit + bulk seed':'Build your own setup','/assets/photos/seedling-trays-nested-kvdp.jpg',micro?'The same tray kit plus a larger seed bag for repeat sowings.':'Seeds + pots + mix + a separate light'],'setup',false,answers.setup==='basics')}</div><div class="finder-bottom">${garden()}</div></div></div>${credits()}`;
   }
+  trackScreen(view);
   host.querySelectorAll('img').forEach(img=>img.addEventListener('error',()=>{
    const frame=img.closest('.result-photo');
    if (frame){const p=document.createElement('p');p.className='image-fallback';p.textContent='The product photo is unavailable. Confirm the exact item on Amazon before buying.';img.replaceWith(p);}
@@ -154,7 +163,7 @@
     else if(k==='spot'){answers.spot=v;delete answers.setup;delete answers.room;}
     else answers[k]=v;
    }
-   view=k==='grow'?(v==='microgreens'?'micro':'space'):k==='micro'?'space':core.route(answers).step;track('finder_answer',{field:k,value:v});sync();if(view==='result'){reveal();return;}render();return;
+   view=k==='grow'?(v==='microgreens'?'micro':'space'):k==='micro'?'space':core.route(answers).step;track('finder_answer',{finder_screen:lastScreen,field:k,value:v});sync();if(view==='result'){reveal();return;}render();return;
   }
   if(b.dataset.edit){view=b.dataset.edit;sync();render();return;}
   if(b.hasAttribute('data-back')){
@@ -169,5 +178,5 @@
   }
  });
  window.addEventListener('popstate',event=>{answers=core.normalize(Object.fromEntries(new URLSearchParams(location.search)));view=event.state?.view||core.route(answers).step;render();});
- sync(false);render(false);track('finder_variant_entry');
+ sync(false);track('finder_variant_entry');render(false);
 })();
