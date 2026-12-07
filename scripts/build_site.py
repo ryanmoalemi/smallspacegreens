@@ -1994,7 +1994,50 @@ def disclosure() -> str:
     )
 
 
-HERO_FIRST_SLUGS = {"3-hour-balcony-salad", "balcony-salad-garden", "microgreens-in-a-small-apartment", "apartment-seed-starting", "windowsill-microgreens", "gifts-for-indoor-gardeners"}
+HERO_FIRST_SLUGS = {"3-hour-balcony-salad", "balcony-salad-garden", "microgreens-in-a-small-apartment", "apartment-seed-starting", "windowsill-microgreens", "gifts-for-indoor-gardeners", "bottom-watering-trays", "microgreen-seeds-for-beginners", "microgreens-kit-vs-diy-cost", "microgreens-seed-density-per-tray", "pea-vs-radish-microgreens"}
+# Guides that got a photo above the fold on 2026-12-07: a taller hero, a one-line dek in the header,
+# and the full dek kept as the first paragraph below the header so no answer text is lost.
+HERO_BIG_SLUGS = {"bottom-watering-trays", "microgreen-seeds-for-beginners", "microgreens-kit-vs-diy-cost", "microgreens-seed-density-per-tray", "pea-vs-radish-microgreens"}
+HERO_BIG_DEK = {
+    "bottom-watering-trays": "Fill the lower tray, let it soak, then drain.",
+    "microgreen-seeds-for-beginners": "Buy one named crop first. Radish is the lighter start.",
+    "microgreens-kit-vs-diy-cost": "Compare setup cost and repeat cost before you buy.",
+    "microgreens-seed-density-per-tray": "Grams of seed per tray, by crop and tray size.",
+    "pea-vs-radish-microgreens": "Radish is spicy and uses less seed. Pea is milder and uses more.",
+}
+
+
+def hero_photo(name: str, alt: str, credit_id: str, author: str, eager: bool = True) -> str:
+    """Hero figure with a 800/1400 wide WebP pair. Files live at assets/photos/hero-<name>-<width>.webp."""
+    base = f"/assets/photos/hero-{name}"
+    load = 'loading="eager" fetchpriority="high"' if eager else 'loading="lazy"'
+    return (
+        '<figure class="photo hero-photo">'
+        f'<img src="{base}-1400.webp" srcset="{base}-800.webp 800w, {base}-1400.webp 1400w" '
+        f'sizes="(min-width: 900px) 880px, 100vw" width="1400" height="933" alt="{esc(alt)}" {load} decoding="async">'
+        f'<figcaption class="credit photo-credit">Credit: <a href="/photo-credits/#{credit_id}">{esc(author)}</a></figcaption>'
+        '</figure>'
+    )
+
+
+# Fresh hero photos for the guides whose first photo sat below the fold.
+HERO_PHOTOS = {
+    "microgreen-seeds-for-beginners": hero_photo("seeds", "A clear bag packed with small round brown microgreen seeds.", "hero-seeds", "Zenyrgarden"),
+    "microgreens-kit-vs-diy-cost": hero_photo("shelf", "Shelves of microgreen trays in different colors and varieties growing under indoor light.", "hero-shelf", "Idéalités"),
+    "microgreens-seed-density-per-tray": hero_photo("density", "A thick stand of young microgreens, two weeks after sowing, covering dark soil in a tray.", "hero-density", "Zenyrgarden"),
+    "pea-vs-radish-microgreens": hero_photo("daikon", "Daikon radish microgreens with long white stems and green leaves in a clear plastic container.", "hero-daikon", "Pannet"),
+}
+
+
+def split_first_figure(body: str) -> tuple[str, str]:
+    """Lift the first content photo, even when a short answer box comes before it."""
+    stop = body.find("<h2")
+    head = body if stop < 0 else body[:stop]
+    match = re.search(r'<figure class="photo\b[^"]*".*?</figure>\s*', head, flags=re.S)
+    if not match:
+        return "", body
+    figure = match.group(0).strip().replace('loading="lazy"', 'loading="eager" fetchpriority="high"')
+    return figure, body[:match.start()] + body[match.end():]
 # Full 720x1280 pin photo in the header, not the cropped 180/240 banner used on other hero-first pages.
 PIN_FULL_HERO_SLUGS = {"apartment-seed-starting", "windowsill-microgreens", "gifts-for-indoor-gardeners"}
 
@@ -2109,7 +2152,15 @@ def article_page(guide: dict, body: str) -> str:
             ],
         }
     )
-    hero, body = split_opening_hero(body) if guide["slug"] in HERO_FIRST_SLUGS else ("", body)
+    slug = guide["slug"]
+    if slug in HERO_PHOTOS:
+        hero = HERO_PHOTOS[slug]
+    elif slug in HERO_BIG_SLUGS:
+        hero, body = split_first_figure(body)
+    elif slug in HERO_FIRST_SLUGS:
+        hero, body = split_opening_hero(body)
+    else:
+        hero = ""
     verdict, body = split_opening_verdict(body)
     if hero and verdict:
         body = verdict + body
@@ -2127,10 +2178,11 @@ def article_page(guide: dict, body: str) -> str:
         + header_open
         + (hero if hero else "")
         + f"<h1>{h1_html}</h1>"
-        + f"<p class=\"dek\">{esc(guide.get('hero_dek') or guide['dek'])}</p>"
+        + f"<p class=\"dek\">{esc(HERO_BIG_DEK.get(slug) or guide.get('hero_dek') or guide['dek'])}</p>"
         + (verdict if verdict else "")
         + f"<p class=\"byline\">By <a href=\"/about/\">Ryan Moalemi</a>. Updated {esc(guide.get('updated_label', DATE_LABEL))}.</p>"
         + '</header>'
+        + (f'<p class="dek dek-full">{esc(guide["dek"])}</p>' if slug in HERO_BIG_DEK else "")
         + prepare_guide_body(body)
         + related_html(guide["slug"])
         + (signup_form(True) if show_signup else "")
@@ -2142,6 +2194,7 @@ def article_page(guide: dict, body: str) -> str:
         "kind": "article",
         "body_class": (
             " hero-first hero-pin-full" if hero and guide["slug"] in PIN_FULL_HERO_SLUGS
+            else " hero-first hero-big" if hero and guide["slug"] in HERO_BIG_SLUGS
             else " hero-first" if hero else ""
         ),
         "head_extra": PIN_FULL_HERO_CSS if hero and guide["slug"] in PIN_FULL_HERO_SLUGS else "",
@@ -2157,8 +2210,36 @@ def article_page(guide: dict, body: str) -> str:
     return layout(page, main, graph)
 
 
+def page_banner(file: str, alt: str, credit_id: str, author: str, width: int, height: int) -> str:
+    return (
+        '<figure class="photo page-banner">'
+        f'<img src="/assets/photos/{file}" width="{width}" height="{height}" alt="{esc(alt)}" loading="eager" fetchpriority="high" decoding="async">'
+        f'<figcaption class="credit photo-credit">Credit: <a href="/photo-credits/#{credit_id}">{esc(author)}</a></figcaption>'
+        '</figure>'
+    )
+
+
+# One photo above the fold on every non-guide page (rule from 2026-12-07).
+PAGE_BANNERS = {
+    f"{SITE}/about/": page_banner("banner-about.webp", "Hands feeling moist potting mix with perlite.", "hands-in-mix-m-tullottes", "M Tullottes", 960, 720),
+    f"{SITE}/contact/": page_banner("banner-contact.webp", "Seedlings coming up in a cell tray on a sunny windowsill.", "windowsill-seedlings-psd", "psd", 960, 640),
+    f"{SITE}/privacy/": page_banner("banner-privacy.webp", "Loose potting mix with perlite beside a green garden trowel.", "potting-mix-neslihan-gunaydin", "Neslihan Gunaydin", 960, 640),
+    f"{SITE}/terms/": page_banner("banner-terms.webp", "An empty shallow seed tray with drainage holes.", "empty-seed-tray-simon-speed", "Simon Speed", 960, 720),
+    f"{SITE}/affiliate-disclosure/": page_banner("banner-affiliate.webp", "Young basil seedlings growing in a pot beside a window.", "basil-by-window", "Jon Eben Field", 960, 720),
+    f"{SITE}/editorial-method/": page_banner("banner-editorial.webp", "Hands cut microgreens in a growing tray with black scissors.", "harvesting-microgreens-thisisengineering", "ThisIsEngineering", 960, 640),
+    f"{SITE}/photo-credits/": page_banner("banner-credits.webp", "Young tomato seedlings with true leaves in square pots on a windowsill.", "tomato-seedlings-amandabhslater", "amandabhslater", 960, 720),
+    f"{SITE}/guides/": page_banner("banner-guides.webp", "Sunflower microgreens with black seed hulls still on some leaves.", "sunflower-microgreens-ark-aes", "Ark. Agricultural Experiment Station", 960, 640),
+    f"{SITE}/tools/microgreens-seed-calculator/": hero_photo("rows", "Two rows of young microgreens coming up in dark soil.", "hero-rows", "Zenyrgarden").replace("hero-photo", "page-banner"),
+    f"{SITE}/guides/first-tray-checklist/": hero_photo("first-tray", "A small microgreen seedling cluster in a black square tray of dark soil.", "hero-first-tray", "Zenyrgarden").replace("hero-photo", "page-banner"),
+}
+
+
 def simple_page(page: dict, body: str, extra_graph: list[dict] | None = None) -> str:
     crumbs = page["crumbs"]
+    banner = PAGE_BANNERS.get(page.get("url", ""), "")
+    if banner:
+        page = {**page, "body_class": page.get("body_class", "") + " has-banner"}
+        body = banner + body
     graph = base_graph()
     graph.append(crumbs_ld(crumbs))
     if extra_graph:
