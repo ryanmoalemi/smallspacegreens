@@ -17,7 +17,8 @@
           "label": "4 oz",
           "amount": 4,
           "unit": "oz",
-          "variant": "39483221192"
+          "variant": "39483221192",
+          "in_stock": false
         },
         {
           "label": "1 lb",
@@ -37,7 +38,8 @@
           "label": "25 lb",
           "amount": 25,
           "unit": "lb",
-          "variant": "39483221448"
+          "variant": "39483221448",
+          "in_stock": false
         }
       ],
       "amazon": [
@@ -84,7 +86,8 @@
           "label": "25 lb",
           "amount": 25,
           "unit": "lb",
-          "variant": "38827792456"
+          "variant": "38827792456",
+          "in_stock": false
         }
       ]
     },

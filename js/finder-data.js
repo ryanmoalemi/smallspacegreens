@@ -448,29 +448,29 @@ window.SSG_FINDER_DATA = {
       ]
     },
     "coir": {
-      "asin": "B093CKN811",
-      "name": "Nutrifield Coco Brick",
+      "asin": "B07QNSSN81",
+      "name": "Verdana Coco Coir",
       "kind": "Growing medium",
-      "image": "https://m.media-amazon.com/images/I/71jK9sV5-jL._AC_SL1500_.jpg",
-      "benefit": "A compact brick of coco coir for repeated microgreen tray sowings.",
+      "image": "https://m.media-amazon.com/images/I/71aNkZwqNiL._AC_SL1500_.jpg",
+      "benefit": "A 10 lb coco coir brick for later tray sowings.",
       "status": "reviewed",
-      "url": "https://www.amazon.com/dp/B093CKN811?tag=smallspaceg04-20",
-      "verification": "Product identity grounded in supplied source matrix; not a live stock or delivery check. ",
+      "url": "https://www.amazon.com/dp/B07QNSSN81?tag=smallspaceg04-20",
+      "verification": "Amazon listing title names a 10 lb compressed coco coir brick. Not a live stock or delivery check.",
       "imageUseApproved": true,
       "availabilityVerified": false,
       "photoCaption": "",
       "photoCredit": null,
       "imageRole": "product",
       "identityEvidence": {
-        "source": "https://www.amazon.com/dp/B093CKN811 ; https://www.nutrifield.com/p/cocobrick",
-        "reviewedAt": "2026-11-16",
+        "source": "https://www.amazon.com/dp/B07QNSSN81",
+        "reviewedAt": "2026-12-09",
         "stockClaim": false
       },
-      "photoReview": "Exact product image from the verified Amazon listing.",
-      "packLabel": "1 brick · 650 g / 1.4 lb",
+      "photoReview": "Main product photograph from the Amazon listing, hotlinked from Amazon's image CDN. Not rehosted.",
+      "packLabel": "1 block · 10 lb",
       "benefits": [
-        "Compact brick is easy to store before use",
-        "Hydrate a portion for your next tray"
+        "Soilless coir for later tray sowings",
+        "Hydrate only what the next tray needs"
       ]
     },
     "cage": {
@@ -536,7 +536,7 @@ window.SSG_FINDER_DATA = {
       "asin": "B07QNSSN81",
       "name": "Verdana Coco Coir",
       "kind": "Growing medium",
-      "image": "/assets/finder-products/coir.webp",
+      "image": "https://m.media-amazon.com/images/I/71aNkZwqNiL._AC_SL1500_.jpg",
       "benefit": "",
       "status": "unverified",
       "url": "https://www.amazon.com/dp/B07QNSSN81?tag=smallspaceg04-20",
@@ -551,7 +551,7 @@ window.SSG_FINDER_DATA = {
         "reviewedAt": "2026-11-16",
         "stockClaim": false
       },
-      "photoReview": "Exact product photo supplied by the site owner on 2026-11-15.",
+      "photoReview": "Same Verdana listing photograph as the coir refill. Not shown when that card is already in the result.",
       "packLabel": "1 block · 10 lb"
     },
     "light-small": {

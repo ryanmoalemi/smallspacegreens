@@ -17,6 +17,6 @@ Awin affiliates may use product images from the advertiser's Awin data feed. Thi
 
 ## What changed on 12 November 2026
 
-Typographic cards for named Amazon products were replaced with that ASIN's own Amazon listing photograph, except Etekcity 0.1 g scale (B08BPTXK4L), which stays typographic because the listing is currently unavailable and no main product photograph was found. Crop photos on seed and collection cards, official LetPot photos, and the licensed Verdana coir brick photograph are unchanged.
+Typographic cards for named Amazon products were replaced with that ASIN's own Amazon listing photograph. The Etekcity scale card now uses the listing photograph for the 0.1 g scale with a bowl. Crop photos on seed and collection cards, official LetPot photos, and the licensed Verdana coir brick photograph on guide pages are unchanged.
 
 High Mowing Organic Seeds and Plant Addicts official photographs were added as catalog products with Awin deep links (publisher 3149328, merchants 95143 and 123910).

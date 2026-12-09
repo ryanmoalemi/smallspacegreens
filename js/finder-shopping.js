@@ -8,8 +8,15 @@
  function notes(id,a,r){const details=root.SSGFinder.supplyDetails(id,a,r);return details?`<details class="growing-note"><summary>Growing notes</summary><p>${e(details)}</p></details>`:'';}
  function summary(a,r){return `<div class="shopping-summary"><div><strong>Your starter list</strong><span data-shopping-count></span></div><p>${e(root.SSGFinder.starterScope(a,r))}</p></div>`;}
  const shortNames={tomato:'Tomato seeds',lettuce:'Lettuce seeds',salad:'Salad seeds',basil:'Basil seeds',herbs:'Herb seeds',radish:'Radish seeds','basil-kit':'Basil garden','micro-radish':'Radish seeds','micro-broccoli':'Broccoli seeds','micro-pea':'Pea seeds',microkit:'Growing kit',pot:'2 pots + trays',bag:'Fabric pot',soil:'Potting mix','soil-small':'Potting mix',light:'Grow light',coir:'Coir refill',fertilizer:'Plant food',windowbox:'Window boxes',tray:'Growing trays',drip:'Drip trays'};
+ function shown(r,data){
+  const seen=new Set(),required=[],optional=[];
+  function take(id,bucket){const p=data.products[id];if(!p)return;const key=p.asin||p.url||id;if(seen.has(key))return;seen.add(key);bucket.push(id);}
+  [r.product,...(r.extras||[])].forEach(id=>take(id,required));
+  (r.optional||[]).forEach(id=>take(id,optional));
+  return {required,optional};
+ }
  function overview(a,r,data){
-  const required=[r.product,...(r.extras||[])],optional=r.optional||[],ids=[...required,...optional];
+  const parts=shown(r,data),required=parts.required,optional=parts.optional,ids=[...required,...optional];
   return `<nav class="setup-overview" aria-label="All recommended products"><div class="setup-overview-heading"><strong>Your complete setup</strong><span>${required.length} ${required.length===1?'item':'items'}${optional.length?` + ${optional.length} optional`:''} · Tap to view</span></div><div class="setup-overview-items">${ids.map(id=>{const p=data.products[id],extra=optional.includes(id);return `<a class="setup-overview-item${extra?' is-optional':''}" href="#pick-${e(id)}" data-pick-link="${e(id)}" aria-label="View ${e(p.name)}${extra?', optional extra':''}"><img class="${p.image.includes('m.media-amazon.com')?'amazon-photo':'product-photo'}" src="${e(p.image)}" alt="" width="36" height="36"><span><strong>${e(shortNames[id]||p.kind)}</strong><small>${extra?'Optional':'View item'} <span aria-hidden="true">↓</span></small></span></a>`;}).join('')}</div></nav>`;
  }
  function navigate(event,host){
@@ -36,7 +43,7 @@
   return `<aside class="setup-comparison"><h3>One useful alternative</h3><p>${e(alt.intro)}</p><p class="comparison-count"><span data-current-count>${1+r.extras.length} items</span> in this list · <span data-alternative-count>${1+other.extras.length} items</span> in the alternative</p><button type="button" class="compare-setup" data-alternative>${e(alt.label)}</button></aside>`;
  }
  function optional(a,r,data){
-  const ids=r.optional||[];if(!ids.length)return '';
+  const ids=shown(r,data).optional;if(!ids.length)return '';
   return `<section class="optional-products" aria-label="Optional extras for later"><h2>Optional extras for later</h2><div>${ids.map(id=>{const p=data.products[id];return `<article class="optional-product" id="pick-${e(id)}" tabindex="-1" data-shopping-product="${e(id)}"><img src="${e(p.image)}" alt="${e(p.name)}" width="180" height="180" loading="lazy"><div><h3>${e(p.name)}</h3><p>${e(root.SSGFinder.supplyReason(id,a,r,data.products))}</p>${meta(id,a,r,data)}<a class="optional-buy" href="${e(p.url)}" target="_blank" rel="sponsored nofollow noopener" data-amazon="${e(p.asin)}">Check price on Amazon</a>${notes(id,a,r)}</div></article>`;}).join('')}</div></section>`;
  }
  function update(host,r,a){
@@ -46,5 +53,5 @@
   const alt=a&&root.SSGFinder.alternative(a,r),other=alt&&root.SSGFinder.route(alt.answers);
   if(other?.step==='result'){const n=1+other.extras.length;for(const label of host.querySelectorAll('[data-alternative-count]'))label.textContent=`${n} ${n===1?'item':'items'}`;}
  }
- root.SSGShopping={meta,summary,overview,navigate,optional,update,benefits,proof,plan,comparison,notes};
+ root.SSGShopping={meta,summary,overview,navigate,optional,update,benefits,proof,plan,comparison,notes,shown};
 })(window);

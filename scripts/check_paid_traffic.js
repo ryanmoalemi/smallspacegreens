@@ -14,7 +14,7 @@ for(const {a,r} of cases){
  assert.ok(!(proof.excludeProducts||[]).includes(r.product));
  for(const id of [r.product,...r.extras,...(r.optional||[])]){assert.ok(data.products[id].packLabel,id);assert.equal(core.purchaseQuantity(id,a,r),id==='soil'&&r.product==='tomato'?2:1);}
  if(r.extras.includes('pot'))assert.ok(!core.supplyReason('pot',a,r,data.products).includes('three'));
- if(r.extras.includes('coir'))assert.equal(data.products.coir.asin,'B093CKN811');
+ if(r.extras.includes('coir')||(r.optional||[]).includes('coir'))assert.equal(data.products.coir.asin,'B07QNSSN81');
  if(r.extras.includes('light'))assert.equal(data.products.light.asin,'B0D7CMRZT8');
  for(const variant of ['a','b']){
   const prefix=variant==='a'?'finder-steps/':'product-finder/steps/';
