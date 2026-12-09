@@ -8,7 +8,7 @@ Applied to both presentations. The four 3.2-second loading stages, approved Redd
 - Result quotes require explicit approval, crop and space matching, microgreen subtype matching where applicable, and product exclusions. The radish-thinning excerpt appears only for garden radishes. New source-checked excerpts cover all 28 valid routes, including pea shoots, microgreens under lights, herbs, and the exact Click & Grow 3 model. Advice is labeled as a tip; early product experiences and lighting context are retained. No irrelevant substitute quote is shown when coverage is absent.
 - Starting plans use two included 8-inch pots instead of three. Tomato soil explicitly requires two 16-quart bags for one 5-gallon grow bag. Quantities and confirmed pack details appear beside buying actions.
 - Supply explanations are shorter; optional growing details expand on demand. Visitors can mark supplies already owned, which removes their buying action and updates the shopping count. Choices persist for the tab session.
-- A single 650 g Nutrifield coir brick replaces the oversized 10 lb default. The original Verdana record and supplied image are retained but not recommended as a beginner essential.
+- The finder coir refill is the 10 lb Verdana coco coir brick. The same Verdana listing is not shown twice in one result.
 - MetryGrow 48W standing light replaces the SANSI single-pot clip light. The brand advertises a 2 x 2 ft footprint and supplier diagrams confirm the stand/base/controller. The starting layout is one tray or two 8-inch pots, centered beneath it. This is a fit inference based on published footprint, not an independently measured PPFD or growth claim. Follow manufacturer instructions for height and brightness; no numeric distance is invented.
 - Sunny-window choices identify crop-specific light needs.
 - Owner-supplied exact photos now appear for tomato seed, radish microgreen seed, ALPAS kit, pots and soil. Supplied window boxes and fertilizer are correctly tagged optional extras. Seven window boxes are not mandatory for a two-pot starter.
@@ -16,7 +16,7 @@ Applied to both presentations. The four 3.2-second loading stages, approved Redd
 
 ## Evidence for replacement products
 
-- Nutrifield 650 g brick: https://www.nutrifield.com/p/cocobrick and https://www.amazon.com/dp/B093CKN811
+- Verdana 10 lb coco coir brick: https://www.amazon.com/dp/B07QNSSN81?tag=smallspaceg04-20
 - MetryGrow 48W model/2 x 2 ft footprint: https://linktr.ee/metrygrow, first product link resolves to https://www.amazon.com/dp/B0D7CMRZT8
 - Included stand/base/control supplier diagram: https://m.media-amazon.com/images/S/aplus-media-library-service-media/2665040d-c812-4192-9a45-d126144e4cda.__CR0,0,970,600_PT0_SX970_V1___.jpg
 - ALPAS kit contents: https://alpaslife.com/microgreen-products/

@@ -121,26 +121,23 @@ BF_1020_SOLID = "1020 trays, no holes"
 BF_1010_HOLES = "1010 trays with holes"
 ESPOMA_SEED = "Espoma seed starter, 16 qt"
 HEMP = "Hemp mats, 10 by 20 in"
-SCALE = "Etekcity 0.1 g scale"
+SCALE = "Etekcity 0.1 g scale with bowl"
 SCISSORS = "Fiskars 5 in scissors"
 MISTER = "AORAKI plant mister"
-KIT_SPONGE = "Spongease kit, 3 trays"
+KIT_ALPAS = "ALPAS LIFE microgreens kit"
 TRAY_1010_SOLID_10 = "1010 trays, no holes"
 COCO = "Verdana coir brick, 10 lb"
 SANSI_CLIP = "SANSI clip-on grow light"
-KIT_BUDDY = "Plant Buddy bamboo kit"
-KIT_GREEN = "GreenEase kit, 10 by 10 trays"
-KIT_SUN = "SunBlaster kit with heat mat"
+KIT_VALLEY = "Mountain Valley self-watering kit"
+KIT_SPROUT = "Modern Grower Sproutlet kit"
 TRAY_1010_SOLID_5 = "1010 solid trays, 5 pack"
 KIT_MIZUNA = "Mizuna kit, 2 ceramic trays"
 SANSI_BULB = "SANSI 10W grow bulb"
 HEAT_SILL = "AC Infinity mat, 3 by 20 in"
-KIT_CELLS = "Seed starter kit with dome"
-SUNPACK = "Tray, dome, and 72 cells"
-TRAY_DEEP = "Heavy duty 1020 trays"
-DOMES = "Trays with humidity domes"
+KIT_CELLS = "Bootstrap Farmer 50 cell kit"
+TRAY_SHALLOW = "Bootstrap Farmer shallow 1020 trays"
 MIRACLE = "Miracle-Gro seed mix, 8 qt"
-HEAT_1020 = "Heat mat, 10 by 20 in"
+HEAT_1020 = "Propagate Pro heat mat"
 POTS_8 = "8 in pots with saucers"
 POTS_8_10 = "Ceramic pots, 8 and 10 in"
 RAIL = "Bloem rail planter, 24 in"
@@ -175,38 +172,37 @@ SHOP_PAGES: dict[str, dict] = {
         "layout": "first-tray-steps",
         "lead": "",
         "rows": [
-            amazon("B07KRMP93C", KIT_SPONGE, "Trays, seed, and coir in one kit."),
+            amazon("B0CQPQKTFC", KIT_ALPAS, "Trays, coir, and radish and broccoli seed."),
             amazon("B07NKSKMCN", BF_1010_HOLES, "A smaller tray when a 1020 does not fit."),
             amazon("B07MYNVP8G", TRAY_1010_SOLID_10, "A solid 1010 tray under the one with holes."),
             seed_product(RADISH, "Radish for a first tray. Check that the bag covers the dry grams.", TRUELEAF_RADISH, "See radish seed"),
             amazon("B07QNSSN81", COCO, "A soilless coir brick. Not garden soil."),
             amazon("B0CHDBY2PD", SANSI_CLIP, "A clip-on lamp if the window falls short."),
             amazon("B07FV7TZVH", SCISSORS, "A short pair for a cut above the mix."),
-            amazon("B08BPTXK4L", SCALE, "Weigh seed dry before sowing or soaking."),
+            amazon("B08BPB9T1N", SCALE, "Weigh seed dry before sowing or soaking."),
         ],
     },
     "apartment": {
         "heading": "Supplies for a first tray",
         "lead": "",
         "rows": [
-            amazon("B07KRMP93C", KIT_SPONGE, "Trays, seed, and coir in one kit."),
+            amazon("B0CQPQKTFC", KIT_ALPAS, "Trays, coir, and radish and broccoli seed."),
             amazon("B07NKSKMCN", BF_1010_HOLES, "A smaller tray when a 1020 does not fit."),
             amazon("B07MYNVP8G", TRAY_1010_SOLID_10, "A solid 1010 tray under the one with holes."),
             seed_product(RADISH, "Radish for a first tray. Check that the bag covers the dry grams.", TRUELEAF_RADISH, "See radish seed"),
             amazon("B07QNSSN81", COCO, "A soilless coir brick. Not garden soil."),
             amazon("B0CHDBY2PD", SANSI_CLIP, "A clip-on lamp if the window falls short."),
             amazon("B07FV7TZVH", SCISSORS, "A short pair for a cut above the mix."),
-            amazon("B08BPTXK4L", SCALE, "Weigh seed dry before sowing or soaking."),
+            amazon("B08BPB9T1N", SCALE, "Weigh seed dry before sowing or soaking."),
         ],
     },
     "cost": {
         "heading": "Kits and tray supplies to price",
         "lead": "Enter the price you would actually pay.",
         "rows": [
-            amazon("B07KRMP93C", KIT_SPONGE, "Trays, seed, and coir in one kit."),
-            amazon("B087RQWPBK", KIT_BUDDY, "A 15 by 7 in counter kit."),
-            amazon("B07D7JDST2", KIT_GREEN, "Pads, 10 by 10 trays, and seed."),
-            amazon("B0F2W7RNCC", KIT_SUN, "Trays, a heat mat, and domes."),
+            amazon("B0CQPQKTFC", KIT_ALPAS, "Trays, coir, and radish and broccoli seed."),
+            amazon("B0812C9PWK", KIT_VALLEY, "Two self-watering trays and six seed varieties."),
+            amazon("B0CZ18YWD3", KIT_SPROUT, "A 3-pack with trays, mats, and seed."),
             amazon("B06XZFLY9P", BF_1020_HOLES, "A reusable tray for the DIY route."),
             amazon("B0776FT93J", BF_1020_SOLID, "The matching solid tray for that DIY pair."),
             seed_product(RADISH, "Loose radish seed for the DIY route. Check the bag weight.", TRUELEAF_RADISH, "See radish seed"),
@@ -225,7 +221,7 @@ SHOP_PAGES: dict[str, dict] = {
         "heading": "A scale, trays, and seed",
         "lead": "The rates above are dry grams. On True Leaf Market, check the bag weight against the rate. Confirm other prices on the seller page.",
         "rows": [
-            amazon("B08BPTXK4L", SCALE, "Reads to 0.1 g for a small tray."),
+            amazon("B08BPB9T1N", SCALE, "Reads to 0.1 g for a small tray."),
             amazon("B06XZFLY9P", BF_1020_HOLES, "The 10 by 20 in reference tray."),
             amazon("B07NKSKMCN", BF_1010_HOLES, "The half-area 10 by 10 in tray."),
             amazon("B00VOEQTPG", TRAY_1010_SOLID_5, "A solid tray under the one with holes."),
@@ -245,7 +241,7 @@ SHOP_PAGES: dict[str, dict] = {
             seed_product(PEA, "150 g on a 10 by 20 in tray. About 75 g on a 10 by 10. Weigh dry, then soak.", TRUELEAF_PEA, "See pea seed"),
             amazon("B06XZFLY9P", BF_1020_HOLES, "The shared 10 by 20 in tray."),
             amazon("B0776FT93J", BF_1020_SOLID, "A catch tray for either crop."),
-            amazon("B08BPTXK4L", SCALE, "Weigh pea dry, then soak."),
+            amazon("B08BPB9T1N", SCALE, "Weigh pea dry, then soak."),
         ],
     },
     "windowsill": {
@@ -253,7 +249,7 @@ SHOP_PAGES: dict[str, dict] = {
         "lead": "A 5 by 5 or 10 by 10 in tray often fits when a 10 by 20 in flat does not. Add a lamp only if stems lean or stay pale.",
         "rows": [
             amazon("B0DGF8Z1Z6", KIT_MIZUNA, "Two ceramic trays with coir and seeds."),
-            amazon("B07D7JDST2", KIT_GREEN, "Three 10 by 10 trays for a sill."),
+            amazon("B0CZ18YWD3", KIT_SPROUT, "A 3-pack of self-watering trays for a sill."),
             amazon("B07NKSKMCN", BF_1010_HOLES, "A reusable 10 by 10 in growing tray."),
             amazon("B00VOEQTPG", TRAY_1010_SOLID_5, "A solid tray so the sill stays dry."),
             seed(RADISH_SMALL, "Radish for a first small tray."),
@@ -268,13 +264,11 @@ SHOP_PAGES: dict[str, dict] = {
         "heading": "Supplies for indoor transplants",
         "lead": "These are for transplants, not a microgreens harvest. Sterile mix, pots with holes, and light close to the leaves.",
         "rows": [
-            amazon("B075PV83JQ", KIT_CELLS, "Tray, dome, and cells, two sets."),
-            amazon("B089KDN3HS", SUNPACK, "A solid tray, dome, and 72 cells."),
-            amazon("B07YXGFGZ4", TRAY_DEEP, "Trays with holes for cell inserts."),
-            amazon("B0981WC6ZW", DOMES, "Three domes with trays."),
+            amazon("B075PV83JQ", KIT_CELLS, "Two 50-cell trays, flats, and vented domes."),
+            amazon("B06XZFLY9P", TRAY_SHALLOW, "Shallow trays with holes for cell inserts."),
             amazon("B01N38GBTM", ESPOMA_SEED, "Soilless mix. Not garden soil."),
             amazon("B001W8U2NY", MIRACLE, "A smaller conventional seed mix."),
-            amazon("B010BVRMIA", HEAT_1020, "A heat mat sized for a 1020."),
+            amazon("B01ETRWR32", HEAT_1020, "A 10 by 20.75 in mat for one 1020."),
             amazon("B0CHDBY2PD", SANSI_CLIP, "A clip-on lamp near the leaves."),
             plantaddicts(PA_BASKET, "A lined basket for a small herb planting.", PLANTADDICTS_BASKET),
         ],
@@ -290,7 +284,7 @@ SHOP_PAGES: dict[str, dict] = {
             amazon("B07QNSSN81", COCO, "Coir for the soilless fill."),
             amazon("B01N38GBTM", ESPOMA_SEED, "Mix for the 1 to 1.5 in fill."),
             amazon("B0BHX5C38P", MISTER, "Mist at sowing, then water below."),
-            amazon("B089KDN3HS", SUNPACK, "A solid tray with a dome."),
+            amazon("B075PV83JQ", KIT_CELLS, "Two 50-cell trays with humidity domes."),
         ],
     },
     "balcony": {
@@ -322,7 +316,7 @@ SHOP_PAGES: dict[str, dict] = {
         "lead": "",
         "chooser": True,
         "rows": [
-            routed(amazon("B07KRMP93C", KIT_SPONGE, "A ready-to-sow kit with trays, seed, and coir."), "kit"),
+            routed(amazon("B0CQPQKTFC", KIT_ALPAS, "Trays, coir, and two seed packets."), "kit"),
             routed(amazon("B06XZFLY9P", BF_1020_HOLES, "A reusable growing tray with holes."), "tray"),
             routed(amazon("B0776FT93J", BF_1020_SOLID, "The matching solid tray."), "tray"),
             routed(amazon("B07NKSKMCN", BF_1010_HOLES, "A reusable 10 by 10 in growing tray."), "tray"),
@@ -331,7 +325,7 @@ SHOP_PAGES: dict[str, dict] = {
             routed(seed_product(PEA, "Loose pea seed, weighed dry, then soaked.", TRUELEAF_PEA, "See pea seed"), "tray reuse"),
             routed(seed(MIXED_SEED, "Loose seed for a tray or a container, when you have not chosen a crop."), "tray reuse"),
             routed(amazon("B01N38GBTM", ESPOMA_SEED, "Soilless mix for a tray or a container."), "tray reuse"),
-            routed(amazon("B08BPTXK4L", SCALE, "For weighing loose seed."), "tray reuse"),
+            routed(amazon("B08BPB9T1N", SCALE, "For weighing loose seed."), "tray reuse"),
             routed(amazon("B07FV7TZVH", SCISSORS, "For a cut above the mix."), "kit tray reuse"),
             routed(amazon("B0CHDBY2PD", SANSI_CLIP, "If the window falls short."), "kit tray reuse"),
         ],
@@ -340,7 +334,7 @@ SHOP_PAGES: dict[str, dict] = {
         "heading": "A scale, trays, and seed",
         "lead": "The result is a dry gram weight. Check bag weight on True Leaf Market.",
         "rows": [
-            amazon("B08BPTXK4L", SCALE, "Weighs the gram result."),
+            amazon("B08BPB9T1N", SCALE, "Weighs the gram result."),
             amazon("B06XZFLY9P", BF_1020_HOLES, "The tool's default 10 by 20 in tray."),
             amazon("B07NKSKMCN", BF_1010_HOLES, "The tool's 10 by 10 in preset."),
             seed(RADISH, "Radish is 42 g on a 1020."),
@@ -916,7 +910,7 @@ def render_home_first_tray(page: dict, cards: list[str]) -> str:
         f'<section class="picks home-first-tray" id="matching-supplies" aria-labelledby="{esc(heading_id)}">'
         f'<h1 id="{esc(heading_id)}">{esc(page["heading"])}</h1>'
         '<ol class="home-steps">'
-        '<li><p><strong>Get a kit.</strong> The Spongease kit has trays, seed, and coir.</p>'
+        '<li><p><strong>Get a kit.</strong> The ALPAS LIFE kit has trays, seed, and coir.</p>'
         '<ul class="pick-grid home-kit-card" role="list">'
         + kit
         + '</ul></li>'
