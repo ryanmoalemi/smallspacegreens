@@ -44,6 +44,16 @@
       ],
       "amazon": [
         {
+          "label": "1 lb",
+          "amount": 1,
+          "unit": "lb",
+          "asin": "B00II6012A",
+          "title": "Todd's Seeds Rambo radish microgreen seed, 1 lb",
+          "in_stock": true,
+          "match": "Same variety (Rambo), sold as radish microgreen seed. 1 lb bag. A 5 lb Rambo listing was not in stock on Dec 9, 2026.",
+          "image_embed": "https://m.media-amazon.com/images/I/81YJXYWG-ML._AC_SL1500_.jpg"
+        },
+        {
           "label": "16 oz",
           "amount": 16,
           "unit": "oz",
@@ -51,16 +61,6 @@
           "title": "Country Creek Rambo radish seed, 16 oz",
           "in_stock": true,
           "match": "Same variety (Rambo). Same quantity as True Leaf's 1 lb.",
-          "image_embed": null
-        },
-        {
-          "label": "5 lb",
-          "amount": 5,
-          "unit": "lb",
-          "asin": "B088MJWC7S",
-          "title": "Mountain Valley Seed Co purple radish microgreens seed, 5 lb",
-          "in_stock": true,
-          "match": "Purple radish for microgreens; the listing does not name the variety. Same quantity as True Leaf's 5 lb.",
           "image_embed": null
         }
       ]
@@ -505,6 +505,6 @@
       ]
     }
   },
-  "stock_checked": "2026-11-10 22:29 PT",
-  "amazon_checked": "2026-11-10 22:27 PT"
+  "stock_checked": "2026-12-09 12:00 PT",
+  "amazon_checked": "2026-12-09 12:00 PT"
 }

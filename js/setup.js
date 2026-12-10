@@ -242,7 +242,7 @@ function ssgPickPackage(sizes, perTray, batch, amazon) {
   return {
     size: pick,
     merchant: merchant,
-    replaced: merchant === "amazon" ? wanted : null,
+    replaced: pick !== wanted ? wanted : null,
     sowings: Math.floor(pick.grams / perTray + 1e-9),
     coversBatch: covers,
     smallerShort: smaller.filter(function (s) { return s.grams < perTray; })
