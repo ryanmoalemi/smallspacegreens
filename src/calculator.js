@@ -203,8 +203,8 @@
     var action = amazon
       ? "<p class='result-pack-link'><a href='" + escapeHtml(size.url) + "' rel='sponsored nofollow' target='_blank'>View on Amazon</a></p>"
       : "<p class='result-pack-link'><a href='" + escapeHtml(size.url) + "' rel='sponsored nofollow' target='_blank'>See " + escapeHtml(packs.product) + ", " + escapeHtml(size.label) + "</a></p>";
-    var fine = amazon
-      ? "True Leaf's " + choice.replaced.label + " was sold out on " + packs.stockDate + ". Check size and stock on Amazon."
+    var fine = choice.replaced
+      ? "True Leaf's " + choice.replaced.label + " was sold out on " + packs.stockDate + ". " + (amazon ? "Check size and stock on Amazon." : "Check the size and stock on the seller page.")
       : "True Leaf lists " + sizes + ". This opens with " + size.label + " selected. Check the size and stock on the seller page.";
     return (
       "<div class='result-pack'>" + packagePhoto(packs, choice) + "<div class='result-pack-body'><p class='result-pack-label'>Package to consider</p>" +

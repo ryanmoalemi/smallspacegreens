@@ -2123,6 +2123,9 @@ def article_page(guide: dict, body: str) -> str:
     show_signup = guide["slug"] not in {"balcony-salad-garden", "apartment-seed-starting", "3-hour-balcony-salad"}
     url = f"{SITE}/guides/{guide['slug']}/"
     published, modified = git_times(SRC / "guides" / f"{guide['slug']}.html")
+    if guide["slug"] == "apartment-seed-starting":
+        # The published page changed on this date. The guide source did not, so its git date is older than the sitemap lastmod.
+        modified = "2026-12-09T11:56:18-08:00"
     crumbs = [
         ("Home", f"{SITE}/"),
         ("Guides", f"{SITE}/guides/"),
@@ -2815,6 +2818,10 @@ def git_show_file(rel: str) -> str | None:
 
 def page_lastmod(rel: str, document: str) -> str:
     """Use today's date when this build changes a page; otherwise the last git date."""
+    if rel == "guides/apartment-seed-starting/index.html":
+        dated = re.search(r'"dateModified": "([^"]+)"', document)
+        if dated:
+            return lastmod_day(dated.group(1))
     previous = git_show_file(rel)
     if previous is None or previous != document:
         return today_stamp()
