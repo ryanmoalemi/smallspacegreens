@@ -217,6 +217,12 @@
     if (route && route !== current) selectRoute(route, false);
   });
   renderHandoff();
-  selectRoute(routeFromLocation(), false);
+  var startRoute = routeFromLocation();
+  // Grandkids pin variant (utm_campaign=daily1210-gear-grandkids): open on Reusable trays unless the URL already picks a setup.
+  if (!startRoute && document.documentElement.classList.contains('gk-on')) {
+    selectRoute('tray', true);
+  } else {
+    selectRoute(startRoute, false);
+  }
   if (tools) tools.hidden = false;
 })();
