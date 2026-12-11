@@ -1504,7 +1504,12 @@ def insert_after_intro(html: str, block: str) -> str:
         if byline:
             at = photo_header.start() + byline.end()
             return html[:at] + block + html[at:]
-    header = re.search(r"<header\b[^>]*>.*?</header>", html, flags=re.S)
+    # The /gear/ campaign hero header comes first but is only shown for the campaign; the one commission
+    # line goes under the standard intro header, which is the one that stays in the page for everyone.
+    header = next(
+        (h for h in re.finditer(r"<header\b[^>]*>.*?</header>", html, flags=re.S) if 'class="gk-hero"' not in h.group(0)[:60]),
+        None,
+    )
     if header and "<h1" in header.group(0):
         end = header.end()
         return html[:end] + block + html[end:]
@@ -1521,6 +1526,14 @@ def insert_after_intro(html: str, block: str) -> str:
         end = h1 + len("</h1>")
         return html[:end] + block + html[end:]
     raise SystemExit("No place under the title for the commission line")
+
+
+# Pinterest campaign variant of /gear/ (Ryan, 2026-12-10). Adds html.gk-on before first paint so the
+# default hero never flashes. Without this exact utm_campaign the page renders as before.
+GEAR_GRANDKIDS_HEAD = (
+    "<script>(function(){try{if(new URLSearchParams(location.search).get('utm_campaign')"
+    "==='daily1210-gear-grandkids'){document.documentElement.className+=' gk-on';}}catch(e){}})();</script>\n"
+)
 
 
 def place_single_disclosure(html: str) -> str:
@@ -3358,6 +3371,7 @@ def render_static_pages() -> dict[str, str]:
         }
         if filename == "gear.html":
             page["scripts"] = f'<script src="/js/setup.js?v={asset_version("js/setup.js")}" defer></script>'
+            page["head_extra"] = GEAR_GRANDKIDS_HEAD
         extra_graph = None
         if filename == "checklist.html":
             page["og_type"] = "article"

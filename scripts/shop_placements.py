@@ -68,6 +68,15 @@ AIR_LABEL = "See LPH-Air at LetPot"
 AMAZON_LABEL = "Check price on Amazon"
 
 
+GEAR_JUMP_IDS = {
+    "tray-1020-holes": "pick-trays",
+    "seed-pea": "pick-seed",
+    "espoma-seed-starter-16qt": "pick-mix",
+    "etekcity-scale": "pick-scale",
+    "fiskars-5in-scissors": "pick-scissors",
+}
+
+
 def esc(value: str) -> str:
     return (
         value.replace("&", "&amp;")
@@ -1010,8 +1019,11 @@ def render_shop(key: str) -> str:
         crop = fits.get("crop") or ""
         crop_attr = f' data-crop="{esc(crop)}"' if crop else ""
         optional_attr = ' data-optional="1"' if role.startswith("optional-") else ""
+        # Jump targets for the grandkids campaign step cards on /gear/ (harmless for other visitors).
+        jump_id = GEAR_JUMP_IDS.get(product["id"]) if page.get("chooser") else None
+        id_attr = f' id="{jump_id}"' if jump_id else ""
         cards.append(
-            f'<li class="pick"{routes_attr}{product_attr}{role_attr}{nominal_attr}{crop_attr}{optional_attr}>'
+            f'<li class="pick"{id_attr}{routes_attr}{product_attr}{role_attr}{nominal_attr}{crop_attr}{optional_attr}>'
             f'<figure class="{media_class}">'
             f"{photo}"
             f"{caption}"
