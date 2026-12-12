@@ -200,3 +200,17 @@ html.gk-on .affiliate-disclosure{margin:4px 0 12px}
 }
 @media(max-width:620px){html.gk-on .crumbs{margin-bottom:12px}html.gk-on .crumbs .nav-credit{display:none}}
 .pick:target{outline:3px solid var(--focus);outline-offset:4px}
+
+/* Grandkids video (shown only on the grandkids campaign variant). */
+.gk-video{display:none}
+html.gk-on .gk-video{display:grid;gap:20px;margin:32px 0 40px;padding:20px 0 0;border-top:1px solid var(--line)}
+.gk-video-copy .eyebrow{color:var(--forest);margin:0 0 8px}
+.gk-video h2{font-size:30px;line-height:1.1;margin:0 0 10px}
+.gk-video-lead{margin:0;font-size:16px;line-height:1.5;color:var(--muted);max-width:30rem}
+.gk-video-frame{margin:0;width:100%;max-width:420px;justify-self:center}
+.gk-video video{display:block;width:100%;height:auto;aspect-ratio:9/16;object-fit:cover;border-radius:12px;background:var(--sage);box-shadow:0 4px 20px #173a2d14}
+@media(min-width:760px){
+ html.gk-on .gk-video{grid-template-columns:minmax(0,1fr) 400px;align-items:center;gap:48px;margin:40px 0 48px;padding:40px 0 0}
+ .gk-video h2{font-size:38px}
+ .gk-video-frame{width:400px;justify-self:end}
+}
