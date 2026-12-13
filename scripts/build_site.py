@@ -2064,6 +2064,26 @@ REAL_HERO_PHOTOS = {
 }
 
 
+def hero_photo_pin(name: str, alt: str, credit_id: str, author: str) -> str:
+    """Portrait 4:5 hero that is the pin's own photo without any text. Files: assets/photos/hero-pin-<name>-{600,1000}.webp"""
+    base = f"/assets/photos/hero-pin-{name}"
+    return (
+        '<figure class="photo hero-photo">'
+        f'<img src="{base}-1000.webp" srcset="{base}-600.webp 600w, {base}-1000.webp 1000w" '
+        f'sizes="(min-width: 900px) 520px, 100vw" width="1000" height="1250" alt="{esc(alt)}" loading="eager" fetchpriority="high" decoding="async">'
+        f'<figcaption class="credit photo-credit">Credit: <a href="/photo-credits/#{credit_id}">{esc(author)}</a></figcaption>'
+        '</figure>'
+    )
+
+
+# Pin photos (no text) as the above-the-fold hero for the 2026-12-13 pin drafts.
+PIN_HERO_PHOTOS = {
+    "microgreen-seeds-for-beginners": hero_photo_pin("seeds", "A gloved hand levels potting mix with a trowel in a black seed-starting tray.", "hero-pin-seeds", "Greta Hoffman"),
+    "bottom-watering-trays": hero_photo_pin("watering", "A woman in a green shirt waters young seedlings in small paper pots on a white table with a brass watering can.", "hero-pin-watering", "Artem Podrez"),
+    "microgreens-seed-density-per-tray": hero_photo_pin("sunflower", "Sunflower microgreens with black seed hulls still on the leaves, on a white table.", "hero-pin-sunflower", "Oks Malkova"),
+}
+
+
 def split_first_figure(body: str) -> tuple[str, str]:
     """Lift the first content photo, even when a short answer box comes before it."""
     stop = body.find("<h2")
@@ -2074,7 +2094,7 @@ def split_first_figure(body: str) -> tuple[str, str]:
     figure = match.group(0).strip().replace('loading="lazy"', 'loading="eager" fetchpriority="high"')
     return figure, body[:match.start()] + body[match.end():]
 # Full 720x1280 pin photo in the header, not the cropped 180/240 banner used on other hero-first pages.
-PIN_FULL_HERO_SLUGS = {"gifts-for-indoor-gardeners"}
+PIN_FULL_HERO_SLUGS = {"gifts-for-indoor-gardeners", "microgreen-seeds-for-beginners", "bottom-watering-trays", "microgreens-seed-density-per-tray"}
 
 PIN_FULL_HERO_CSS = """<style>
 /* Pin-full hero pages only: show the full pin photo, not the cropped 180/240 banner.
@@ -2191,7 +2211,9 @@ def article_page(guide: dict, body: str) -> str:
         }
     )
     slug = guide["slug"]
-    if slug in REAL_HERO_PHOTOS:
+    if slug in PIN_HERO_PHOTOS:
+        hero = PIN_HERO_PHOTOS[slug]
+    elif slug in REAL_HERO_PHOTOS:
         hero = REAL_HERO_PHOTOS[slug]
     elif slug in HERO_PHOTOS:
         hero = HERO_PHOTOS[slug]
