@@ -21,7 +21,20 @@
   gtag('config', 'G-8YDK0NYXM5');
 })();
 </script>
-<script src="/js/finder-data.js?v=__DATA_VERSION__" defer></script><script src="/js/finder-core.js?v=__CORE_VERSION__" defer></script><script src="/js/finder-b-core.js?v=__B_CORE_VERSION__" defer></script><script src="/js/review-evidence.js?v=__EVIDENCE_VERSION__" defer></script><script src="/js/review-matcher.js?v=__MATCHER_VERSION__" defer></script><script src="/js/finder-shopping.js?v=__SHOPPING_VERSION__" defer></script><script src="/js/finder-b.js?v=__SCRIPT_VERSION__" defer></script></head>
+<script type="text/javascript">
+(function () {
+  var host = String(location.hostname || '').toLowerCase();
+  var blocked = location.protocol === 'file:' || !host || host === 'localhost' || host === '127.0.0.1' || host === '[::1]';
+  var allowed = host === 'smallspacegreens.com' || host === 'www.smallspacegreens.com';
+  var qa = false;
+  try { qa = new URLSearchParams(location.search).has('qa'); } catch (e) {}
+  var automated = false;
+  try { automated = !!(navigator.webdriver) || /HeadlessChrome/i.test(navigator.userAgent || ''); } catch (e) {}
+  if (blocked || !allowed || qa || automated) return;
+  (function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","zsacq7ovd1");
+})();
+</script>
+<script src="/js/finder-data.js?v=__DATA_VERSION__" defer></script><script src="/js/finder-core.js?v=__CORE_VERSION__" defer></script><script src="/js/finder-b-core.js?v=__B_CORE_VERSION__" defer></script><script src="/js/review-evidence.js?v=__EVIDENCE_VERSION__" defer></script><script src="/js/review-matcher.js?v=__MATCHER_VERSION__" defer></script><script src="/js/finder-shopping.js?v=__SHOPPING_VERSION__" defer></script><script src="/js/finder-b.js?v=__SCRIPT_VERSION__" defer></script><script src="/js/site.js?v=53c79412f0b8" defer></script></head>
 <body><a class="skip-link" href="#garden-finder">Skip to finder</a><header class="b-header"><a href="/" class="b-brand" aria-label="Small Space Greens home"><svg viewBox="0 0 40 44" aria-hidden="true"><path d="M20 41V13" stroke="currentColor" stroke-width="2"/><path d="M20 28C5 29 2 19 4 9c12 0 17 9 16 19Zm0-9C34 20 39 10 36 1c-12 1-16 9-16 18Z" fill="currentColor"/></svg><span>SmallSpaceGreens<small>.com</small></span></a><button class="b-menu" aria-controls="b-nav" aria-expanded="false">Menu <span aria-hidden="true">☰</span></button><nav id="b-nav" aria-label="Main navigation"><a class="active" href="/product-finder/" aria-current="page">Product Finder</a></nav></header>
 <main id="garden-finder" tabindex="-1"><div id="finder-b"><noscript><section class="no-js"><h1>Find your garden setup</h1><p>Choose your light, space and crop to find your growing setup.</p><a href="/product-finder/steps/start/">Find products for your space</a></section></noscript></div></main>
 <footer class="b-footer"><a href="/photo-credits/">Photo credits</a><span>Garden photography: <a href="https://www.pexels.com/photo/tomatoes-in-pots-on-a-balcony-27393767/">Michał Robak</a> and <a href="https://www.pexels.com/photo/a-growing-tomato-plant-5501510/">Eva Bronzini</a>, Pexels.</span><a href="/affiliate-disclosure/">Affiliate disclosure</a><a href="/privacy/">Privacy</a></footer></body></html>
