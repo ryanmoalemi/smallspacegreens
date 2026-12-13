@@ -1674,6 +1674,19 @@ def layout(page: dict, main: str, graph: list[dict]) -> str:
   gtag('config', 'G-8YDK0NYXM5');
 })();
 </script>
+<script type="text/javascript">
+(function () {
+  var host = String(location.hostname || '').toLowerCase();
+  var blocked = location.protocol === 'file:' || !host || host === 'localhost' || host === '127.0.0.1' || host === '[::1]';
+  var allowed = host === 'smallspacegreens.com' || host === 'www.smallspacegreens.com';
+  var qa = false;
+  try { qa = new URLSearchParams(location.search).has('qa'); } catch (e) {}
+  var automated = false;
+  try { automated = !!(navigator.webdriver) || /HeadlessChrome/i.test(navigator.userAgent || ''); } catch (e) {}
+  if (blocked || !allowed || qa || automated) return;
+  (function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","zsacq7ovd1");
+})();
+</script>
 """
     scripts = page.get("scripts", "")
     scripts += f'<script src="/js/site.js?v={asset_version("js/site.js")}" defer></script>'
