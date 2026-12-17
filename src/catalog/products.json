@@ -456,36 +456,36 @@
       },
       "previous_image_issue": "Shown with an unrelated or different-item photograph on the live site."
     },
-    "mountain-valley-microgreens-kit": {
-      "id": "mountain-valley-microgreens-kit",
-      "name": "Mountain Valley self-watering kit",
-      "brand": "Mountain Valley Seed Co",
-      "variant": "self-watering, six seed varieties",
-      "size": "two trays",
+    "zestigreens-microgreens-kit": {
+      "id": "zestigreens-microgreens-kit",
+      "name": "ZESTIGREENS self-watering kit",
+      "brand": "ZESTIGREENS",
+      "variant": "self-watering tray with grow mats and seeds",
+      "size": "one reusable tray",
       "kind": "amazon",
-      "asin": "B0812C9PWK",
-      "url": "https://www.amazon.com/dp/B0812C9PWK?tag=smallspaceg04-20",
+      "asin": "B095Z7QR9T",
+      "url": "https://www.amazon.com/dp/B095Z7QR9T?tag=smallspaceg04-20",
       "merchant": "Amazon",
       "affiliate_tag": "smallspaceg04-20",
       "fits": {
         "role": "kit"
       },
-      "default_note": "Two self-watering trays and six seed varieties.",
-      "names_checked": "2026-12-09",
-      "image_audited": "2026-12-09",
+      "default_note": "A reusable tray, grow mats, and seeds.",
+      "names_checked": "2026-12-17",
+      "image_audited": "2026-12-17",
       "image": {
         "treatment": "amazon",
-        "slug": "plain-mountain-valley-microgreens-kit",
-        "alt": "Mountain Valley self-watering microgreens kit",
+        "slug": "plain-zestigreens-microgreens-kit",
+        "alt": "ZESTIGREENS self-watering microgreens kit",
         "author": "Amazon",
-        "source_url": "https://www.amazon.com/dp/B0812C9PWK?tag=smallspaceg04-20",
+        "source_url": "https://www.amazon.com/dp/B095Z7QR9T?tag=smallspaceg04-20",
         "license": "Amazon product listing photograph",
-        "license_url": "https://www.amazon.com/dp/B0812C9PWK?tag=smallspaceg04-20",
-        "note": "Main product photograph from the Amazon listing for this ASIN, checked 9 December 2026. Hotlinked from Amazon's image CDN. Not rehosted.",
+        "license_url": "https://www.amazon.com/dp/B095Z7QR9T?tag=smallspaceg04-20",
+        "note": "Main product photograph from the Amazon listing for this ASIN, checked 17 December 2026. Hotlinked from Amazon's image CDN. Not rehosted.",
         "credit_id": "credit-amazon-listing",
-        "image_embed": "https://m.media-amazon.com/images/I/81puHfl+RBL._AC_SL1500_.jpg"
+        "image_embed": "https://m.media-amazon.com/images/I/712VFLuKEoL._AC_SL1500_.jpg"
       },
-      "previous_image_issue": "Shown with an unrelated or different-item photograph on the live site."
+      "previous_image_issue": "Replaced unavailable Mountain Valley listing B0812C9PWK on 17 December 2026."
     },
     "sproutlet-kit-3pack": {
       "id": "sproutlet-kit-3pack",

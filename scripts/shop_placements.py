@@ -137,7 +137,7 @@ KIT_ALPAS = "ALPAS LIFE microgreens kit"
 TRAY_1010_SOLID_10 = "1010 trays, no holes"
 COCO = "Verdana coir brick, 10 lb"
 SANSI_CLIP = "SANSI clip-on grow light"
-KIT_VALLEY = "Mountain Valley self-watering kit"
+KIT_ZESTI = "ZESTIGREENS self-watering kit"
 KIT_SPROUT = "Modern Grower Sproutlet kit"
 TRAY_1010_SOLID_5 = "1010 solid trays, 5 pack"
 KIT_MIZUNA = "Mizuna kit, 2 ceramic trays"
@@ -210,7 +210,7 @@ SHOP_PAGES: dict[str, dict] = {
         "lead": "Enter the price you would actually pay.",
         "rows": [
             amazon("B0CQPQKTFC", KIT_ALPAS, "Trays, coir, and radish and broccoli seed."),
-            amazon("B0812C9PWK", KIT_VALLEY, "Two self-watering trays and six seed varieties."),
+            amazon("B095Z7QR9T", KIT_ZESTI, "A reusable tray, grow mats, and seeds."),
             amazon("B0CZ18YWD3", KIT_SPROUT, "A 3-pack with trays, mats, and seed."),
             amazon("B06XZFLY9P", BF_1020_HOLES, "A reusable tray for the DIY route."),
             amazon("B0776FT93J", BF_1020_SOLID, "The matching solid tray for that DIY pair."),

@@ -59,8 +59,8 @@
           "unit": "oz",
           "asin": "B08V1ZMGFX",
           "title": "Country Creek Rambo radish seed, 16 oz",
-          "in_stock": true,
-          "match": "Same variety (Rambo). Same quantity as True Leaf's 1 lb.",
+          "in_stock": false,
+          "match": "Same variety (Rambo). Same quantity as True Leaf's 1 lb. Listing unavailable on Dec 17, 2026.",
           "image_embed": null
         }
       ]
@@ -435,12 +435,14 @@
       "product": "All Red Leaf amaranth microgreens seed",
       "url": "https://trueleafmarket.com/products/amaranth-seeds-all-red-leaf-microgreens-seeds",
       "photo": "amaranth-micro",
+      "stock_checked": "2026-12-17 12:00 PT",
       "sizes": [
         {
           "label": "1 oz",
           "amount": 1,
           "unit": "oz",
-          "variant": "40961686044787"
+          "variant": "40961686044787",
+          "in_stock": false
         },
         {
           "label": "4 oz",

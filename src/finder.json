@@ -239,13 +239,13 @@
       ]
     },
     "micro-radish": {
-      "asin": "B08V1ZMGFX",
-      "name": "Country Creek Rambo Radish Seeds",
+      "asin": "B00II6012A",
+      "name": "Todd's Seeds Rambo Radish Seeds",
       "kind": "Seeds",
-      "image": "/assets/finder-products/micro-radish.webp",
+      "image": "https://m.media-amazon.com/images/I/81YJXYWG-ML._AC_SL1500_.jpg",
       "benefit": "Peppery radish microgreens for an indoor tray.",
       "status": "reviewed",
-      "url": "https://www.amazon.com/dp/B08V1ZMGFX?tag=smallspaceg04-20",
+      "url": "https://www.amazon.com/dp/B00II6012A?tag=smallspaceg04-20",
       "verification": "Product identity grounded in supplied source matrix; not a live stock or delivery check. ",
       "imageUseApproved": true,
       "availabilityVerified": false,
@@ -253,12 +253,12 @@
       "photoCredit": null,
       "imageRole": "product",
       "identityEvidence": {
-        "source": "Owner-supplied Amazon listing title and screenshots, product micro-radish",
-        "reviewedAt": "2026-11-16",
+        "source": "Amazon listing https://www.amazon.com/dp/B00II6012A, Todd's Seeds Rambo radish microgreen seed, 1 lb, checked 2026-12-17",
+        "reviewedAt": "2026-12-17",
         "stockClaim": false
       },
-      "photoReview": "Exact product photo supplied by the site owner on 2026-11-15.",
-      "packLabel": "1 bag · 16 oz",
+      "photoReview": "Main product photograph from the Amazon listing for B00II6012A, checked 17 December 2026. Hotlinked from Amazon's image CDN. Not rehosted.",
+      "packLabel": "1 bag · 1 lb",
       "benefits": [
         "Peppery young radish shoots",
         "One-pound bag for repeats after the kit’s starter packet"
