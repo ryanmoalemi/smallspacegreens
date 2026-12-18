@@ -206,6 +206,7 @@
       "product": "Slow Bolt Arugula microgreens seed",
       "url": "https://trueleafmarket.com/products/arugula-slow-bolt-microgreens-seeds",
       "photo": "arugula",
+      "stock_checked": "2026-12-18 12:00 PT",
       "sizes": [
         {
           "label": "1 oz",
@@ -236,7 +237,8 @@
           "label": "25 lb",
           "amount": 25,
           "unit": "lb",
-          "variant": "45198169416"
+          "variant": "45198169416",
+          "in_stock": false
         }
       ],
       "amazon": [
