@@ -2708,7 +2708,7 @@ def trueleaf_packages(crops: dict) -> dict:
         packs[crop_id] = {
             "product": entry["product"],
             "checked": data["checked"],
-            "stockDate": calculator_check_date(data["stock_checked"]),
+            "stockDate": calculator_check_date(entry.get("stock_checked") or data["stock_checked"]),
             "amazonDate": calculator_check_date(data["amazon_checked"]) if amazon else None,
             "sizes": sizes,
             "amazon": amazon,

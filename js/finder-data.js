@@ -4,13 +4,13 @@ window.SSG_FINDER_DATA = {
   "releaseReady": true,
   "products": {
     "lettuce": {
-      "asin": "B00YO5TZ26",
-      "name": "The Seed Plant Buttercrunch Lettuce",
+      "asin": "B07BPLL4RH",
+      "name": "Hometown Seeds Buttercrunch Lettuce",
       "kind": "Seeds",
-      "image": "https://m.media-amazon.com/images/I/51zB22Mt9pL._SL800_.jpg",
+      "image": "https://m.media-amazon.com/images/I/81EBAyg22QL._SL800_.jpg",
       "benefit": "Start a pot of tender Buttercrunch lettuce, with a container and potting mix.",
       "status": "reviewed",
-      "url": "https://www.amazon.com/dp/B00YO5TZ26?tag=smallspaceg04-20",
+      "url": "https://www.amazon.com/dp/B07BPLL4RH?tag=smallspaceg04-20",
       "verification": "Product identity grounded in supplied source matrix; not a live stock or delivery check. ",
       "imageUseApproved": true,
       "availabilityVerified": false,
@@ -18,12 +18,12 @@ window.SSG_FINDER_DATA = {
       "photoCredit": null,
       "imageRole": "product",
       "identityEvidence": {
-        "source": "Supplied survey-recommendation-matrix v2.1, checked 2026-11-13; accessible Amazon/manufacturer copies cross-checked 2026-11-14 where available.",
-        "reviewedAt": "2026-11-14",
+        "source": "Amazon listing https://www.amazon.com/dp/B07BPLL4RH, Hometown Seeds Buttercrunch lettuce, 5 g, checked 2026-12-18",
+        "reviewedAt": "2026-12-18",
         "stockClaim": false
       },
-      "photoReview": "Site owner approved this selected product image for the public demo on 2026-11-14. Reuse license has not been independently verified.",
-      "packLabel": "1 packet · Buttercrunch lettuce",
+      "photoReview": "Main product photograph from the Amazon listing for B07BPLL4RH, checked 18 December 2026. Hotlinked from Amazon's image CDN. Not rehosted.",
+      "packLabel": "1 packet · 5 g",
       "benefits": [
         "Buttercrunch leaves for small, fresh picks",
         "One packet lets you stagger later sowings"
@@ -134,13 +134,13 @@ window.SSG_FINDER_DATA = {
       ]
     },
     "radish": {
-      "asin": "B00YO59N32",
-      "name": "The Seed Plant Cherry Belle Radish",
+      "asin": "B0D3JDGY6D",
+      "name": "Organo Republic Cherry Belle Radish",
       "kind": "Seeds",
-      "image": "https://m.media-amazon.com/images/I/51470cJ9QjL._SL800_.jpg",
+      "image": "https://m.media-amazon.com/images/I/A1+3TPTFTpL._SL800_.jpg",
       "benefit": "Grow crisp garden radishes in a sunny pot. Leave room between seedlings for roots.",
       "status": "reviewed",
-      "url": "https://www.amazon.com/dp/B00YO59N32?tag=smallspaceg04-20",
+      "url": "https://www.amazon.com/dp/B0D3JDGY6D?tag=smallspaceg04-20",
       "verification": "Product identity grounded in supplied source matrix; not a live stock or delivery check. ",
       "imageUseApproved": true,
       "availabilityVerified": false,
@@ -148,12 +148,12 @@ window.SSG_FINDER_DATA = {
       "photoCredit": null,
       "imageRole": "product",
       "identityEvidence": {
-        "source": "Supplied survey-recommendation-matrix v2.1, checked 2026-11-13; accessible Amazon/manufacturer copies cross-checked 2026-11-14 where available.",
-        "reviewedAt": "2026-11-14",
+        "source": "Amazon listing https://www.amazon.com/dp/B0D3JDGY6D, Organo Republic Cherry Belle radish, 10 g, checked 2026-12-18",
+        "reviewedAt": "2026-12-18",
         "stockClaim": false
       },
-      "photoReview": "Site owner approved this selected product image for the public demo on 2026-11-14. Reuse license has not been independently verified.",
-      "packLabel": "1 packet · Cherry Belle radish",
+      "photoReview": "Main product photograph from the Amazon listing for B0D3JDGY6D, checked 18 December 2026. Hotlinked from Amazon's image CDN. Not rehosted.",
+      "packLabel": "1 packet · 10 g",
       "benefits": [
         "Cherry Belle roots for a crunchy small harvest",
         "Sow a few seeds at a time for later batches"
@@ -239,13 +239,13 @@ window.SSG_FINDER_DATA = {
       ]
     },
     "micro-radish": {
-      "asin": "B08V1ZMGFX",
-      "name": "Country Creek Rambo Radish Seeds",
+      "asin": "B00II6012A",
+      "name": "Todd's Seeds Rambo Radish Seeds",
       "kind": "Seeds",
-      "image": "/assets/finder-products/micro-radish.webp",
+      "image": "https://m.media-amazon.com/images/I/81YJXYWG-ML._AC_SL1500_.jpg",
       "benefit": "Peppery radish microgreens for an indoor tray.",
       "status": "reviewed",
-      "url": "https://www.amazon.com/dp/B08V1ZMGFX?tag=smallspaceg04-20",
+      "url": "https://www.amazon.com/dp/B00II6012A?tag=smallspaceg04-20",
       "verification": "Product identity grounded in supplied source matrix; not a live stock or delivery check. ",
       "imageUseApproved": true,
       "availabilityVerified": false,
@@ -253,12 +253,12 @@ window.SSG_FINDER_DATA = {
       "photoCredit": null,
       "imageRole": "product",
       "identityEvidence": {
-        "source": "Owner-supplied Amazon listing title and screenshots, product micro-radish",
-        "reviewedAt": "2026-11-16",
+        "source": "Amazon listing https://www.amazon.com/dp/B00II6012A, Todd's Seeds Rambo radish microgreen seed, 1 lb, checked 2026-12-17",
+        "reviewedAt": "2026-12-17",
         "stockClaim": false
       },
-      "photoReview": "Exact product photo supplied by the site owner on 2026-11-15.",
-      "packLabel": "1 bag · 16 oz",
+      "photoReview": "Main product photograph from the Amazon listing for B00II6012A, checked 17 December 2026. Hotlinked from Amazon's image CDN. Not rehosted.",
+      "packLabel": "1 bag · 1 lb",
       "benefits": [
         "Peppery young radish shoots",
         "One-pound bag for repeats after the kit’s starter packet"
